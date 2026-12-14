@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1200"/>
+<title>Prenota | Fiore D'Amalfi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 24;font-family:'Material Symbols Outlined';font-style:normal;display:inline-block;vertical-align:middle;}
+html{background:#001c3a;min-width:1200px;}
+body{background:#fafaf8;color:#1a1c1b;font-family:"Montserrat",sans-serif;-webkit-font-smoothing:antialiased;width:1200px;margin:0 auto;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:"Playfair Display",serif;}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:#001c3a;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease,visibility 0.8s ease;}
+#preloader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+#pre-logo{width:170px;height:170px;object-fit:contain;filter:invert(87%) sepia(31%) saturate(1069%) hue-rotate(2deg) brightness(105%) contrast(94%);opacity:0;animation:fadeUp 0.8s ease 0.3s forwards;}
+.pre-title{font-family:"Playfair Display",serif;font-size:24px;color:white;letter-spacing:4px;margin-top:20px;opacity:0;animation:fadeUp 0.7s ease 1.1s forwards;}
+.pre-sub{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5em;text-transform:uppercase;color:#f0c040;margin-top:8px;opacity:0;animation:fadeUp 0.7s ease 1.5s forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* PROGRESS */
+#progress{position:fixed;top:0;left:0;height:2px;background:#f0c040;z-index:1000;width:0%;transition:width 0.1s;}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:center;padding:22px 0;transition:background 0.4s,padding 0.4s,box-shadow 0.4s;}
+#navbar.scrolled{background:rgba(255,255,255,0.97);padding:14px 0;box-shadow:0 2px 24px rgba(0,0,0,0.08);}
+.nav-inner{width:1200px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-img{width:56px;height:56px;object-fit:contain;filter:invert(87%) sepia(31%) saturate(1069%) hue-rotate(2deg) brightness(105%) contrast(94%);transition:filter 0.5s;}
+#navbar.scrolled .nav-logo-img{filter:invert(14%) sepia(72%) saturate(1200%) hue-rotate(196deg) brightness(50%) contrast(120%);}
+.nav-logo-text{font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:white;transition:color 0.4s;}
+#navbar.scrolled .nav-logo-text{color:#00386b;}
+.nav-right{display:flex;align-items:center;gap:32px;}
+.nav-links{display:flex;gap:28px;}
+.nav-link{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.22em;color:white;text-decoration:none;text-transform:uppercase;position:relative;padding-bottom:3px;transition:color 0.3s;}
+#navbar.scrolled .nav-link{color:#00386b;}
+.nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#f0c040;transition:width 0.3s;}
+.nav-link:hover::after,.nav-link.active::after{width:100%;}
+.lang-wrap{display:flex;align-items:center;gap:6px;}
+.lang-btn{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;padding-bottom:2px;transition:color 0.3s,border-color 0.3s;}
+.lang-btn.active{color:#f0c040;border-bottom-color:#f0c040;}
+#navbar.scrolled .lang-btn{color:rgba(0,56,107,0.4);}
+#navbar.scrolled .lang-btn.active{color:#f0c040;}
+.lang-sep{color:rgba(255,255,255,0.2);font-size:11px;}
+.nav-btn{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;background:#f0c040;color:#001c3a;border:none;cursor:pointer;padding:10px 24px;border-radius:5px;transition:all 0.3s;}
+#navbar.scrolled .nav-btn{background:#f0c040;color:#001c3a;}
+
+/* HERO */
+#hero{position:relative;margin-left:calc(-50vw + 600px);width:100vw;height:400px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+#hero img{position:absolute;inset:0;width:100%;height:130%;object-fit:cover;animation:heroZoom 10s ease forwards;}
+@keyframes heroZoom{from{transform:scale(1.06);}to{transform:scale(1);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.85) 0%,rgba(0,0,0,0.1) 60%);}
+.hero-content{position:relative;z-index:2;text-align:center;padding-bottom:52px;}
+.hero-kicker{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.6em;text-transform:uppercase;color:#f0c040;display:block;margin-bottom:14px;opacity:0;animation:fadeUp 0.7s ease 0.4s forwards;}
+.hero-title{font-family:"Playfair Display",serif;font-size:68px;font-weight:400;color:white;line-height:1;overflow:hidden;}
+.hero-title span{display:block;opacity:0;transform:translateY(50px);animation:titleUp 1s cubic-bezier(0.16,1,0.3,1) 0.6s forwards;}
+@keyframes titleUp{to{opacity:1;transform:translateY(0);}}
+
+/* MAIN LAYOUT */
+.page-body{width:1200px;padding:72px 60px 100px;}
+
+/* STEP INDICATOR */
+.steps{display:flex;align-items:center;gap:0;margin-bottom:56px;}
+.step{display:flex;align-items:center;gap:12px;}
+.step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Montserrat",sans-serif;font-size:12px;font-weight:700;flex-shrink:0;transition:all 0.3s;}
+.step-num.done{background:#f0c040;color:#001c3a;}
+.step-num.active{background:#00386b;color:white;}
+.step-num.todo{background:rgba(0,56,107,0.08);color:rgba(0,56,107,0.35);}
+.step-label{font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;}
+.step-label.active{color:#00386b;}
+.step-label.todo{color:rgba(0,56,107,0.3);}
+.step-connector{flex:1;height:1px;background:rgba(0,56,107,0.12);margin:0 16px;}
+
+/* APARTMENT SELECTOR */
+.apt-selector{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:48px;}
+.apt-option{border:2px solid rgba(0,56,107,0.1);border-radius:8px;padding:24px;cursor:pointer;transition:all 0.3s;position:relative;background:white;}
+.apt-option:hover{border-color:rgba(0,56,107,0.3);}
+.apt-option.selected{border-color:#f0c040;background:rgba(240,192,64,0.04);}
+.apt-option input[type="radio"]{position:absolute;opacity:0;width:0;}
+.apt-option-check{position:absolute;top:16px;right:16px;width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,56,107,0.2);transition:all 0.3s;}
+.apt-option.selected .apt-option-check{background:#f0c040;border-color:#f0c040;display:flex;align-items:center;justify-content:center;}
+.apt-option.selected .apt-option-check::after{content:'✓';font-size:11px;color:#001c3a;font-weight:700;}
+.apt-option-icon{width:40px;height:40px;background:rgba(240,192,64,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.apt-option-icon .material-symbols-outlined{font-size:20px;color:#f0c040;}
+.apt-option h3{font-family:"Playfair Display",serif;font-size:20px;color:#00386b;margin-bottom:6px;}
+.apt-option p{font-family:"Montserrat",sans-serif;font-size:12px;color:rgba(0,56,107,0.55);line-height:1.6;}
+.apt-option-badge{display:inline-block;font-family:"Montserrat",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;background:rgba(0,56,107,0.06);color:rgba(0,56,107,0.5);padding:4px 10px;border-radius:99px;margin-top:10px;}
+
+/* CALENDAR */
+.calendar-wrap{background:white;border:1px solid rgba(0,56,107,0.08);border-radius:12px;overflow:hidden;margin-bottom:48px;}
+.calendar-header{background:#00386b;padding:32px 40px;display:flex;align-items:center;justify-content:space-between;}
+.cal-month{font-family:"Playfair Display",serif;font-size:28px;color:white;}
+.cal-nav{display:flex;gap:8px;}
+.cal-nav-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:transparent;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all 0.3s;}
+.cal-nav-btn:hover{background:rgba(255,255,255,0.15);}
+.calendar-body{padding:32px 40px;}
+.cal-days-header{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px;}
+.cal-day-name{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(0,56,107,0.35);text-align:center;padding:8px 0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:"Montserrat",sans-serif;font-size:13px;font-weight:500;border-radius:6px;cursor:pointer;transition:all 0.2s;border:1px solid transparent;position:relative;}
+.cal-day.empty{cursor:default;}
+.cal-day.available:hover{border-color:#f0c040;color:#00386b;background:rgba(240,192,64,0.08);}
+.cal-day.booked{background:rgba(0,56,107,0.05);color:rgba(0,56,107,0.25);cursor:not-allowed;text-decoration:line-through;}
+.cal-day.checkin{background:#f0c040;color:#001c3a;font-weight:700;border-radius:6px 0 0 6px;}
+.cal-day.range{background:rgba(240,192,64,0.2);color:#00386b;font-weight:600;border-radius:0;}
+.cal-day.checkout{background:#f0c040;color:#001c3a;font-weight:700;border-radius:0 6px 6px 0;}
+.cal-day.today{font-weight:700;color:#00386b;}
+.cal-day.today::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#f0c040;}
+
+/* LEGEND */
+.cal-legend{display:flex;align-items:center;gap:24px;padding:20px 40px;border-top:1px solid rgba(0,56,107,0.06);}
+.legend-item{display:flex;align-items:center;gap:8px;font-family:"Montserrat",sans-serif;font-size:11px;color:rgba(0,56,107,0.55);}
+.legend-dot{width:12px;height:12px;border-radius:2px;flex-shrink:0;}
+
+/* SELECTED DATES */
+.dates-summary{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px;}
+.date-box{background:white;border:1px solid rgba(0,56,107,0.08);border-radius:8px;padding:20px 24px;transition:border-color 0.3s;}
+.date-box.has-date{border-color:#f0c040;}
+.date-box-label{font-family:"Montserrat",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:rgba(0,56,107,0.35);margin-bottom:6px;display:block;}
+.date-box-value{font-family:"Playfair Display",serif;font-size:22px;color:#00386b;}
+.date-box-value.placeholder{color:rgba(0,56,107,0.25);font-style:italic;font-size:16px;}
+.nights-badge{background:rgba(240,192,64,0.12);border:1px solid rgba(240,192,64,0.3);border-radius:99px;padding:6px 16px;display:inline-flex;align-items:center;gap:6px;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;color:#00386b;margin-top:12px;}
+
+/* FORM */
+.form-section{background:white;border:1px solid rgba(0,56,107,0.08);border-radius:12px;padding:40px;margin-bottom:32px;}
+.form-title{font-family:"Playfair Display",serif;font-size:28px;color:#00386b;margin-bottom:8px;}
+.form-sub{font-family:"Montserrat",sans-serif;font-size:13px;color:rgba(0,56,107,0.5);margin-bottom:32px;line-height:1.6;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-grid.single{grid-template-columns:1fr;}
+.form-field{display:flex;flex-direction:column;gap:8px;}
+.form-field.full{grid-column:1/-1;}
+.form-label{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.5);}
+.form-input{font-family:"Montserrat",sans-serif;font-size:14px;color:#00386b;border:1px solid rgba(0,56,107,0.15);border-radius:6px;padding:12px 16px;outline:none;transition:border-color 0.3s;background:white;width:100%;}
+.form-input:focus{border-color:#f0c040;}
+.form-input::placeholder{color:rgba(0,56,107,0.25);}
+select.form-input{appearance:none;cursor:pointer;}
+textarea.form-input{resize:vertical;min-height:100px;}
+
+/* PRIVACY */
+.privacy-wrap{display:flex;align-items:flex-start;gap:12px;margin-top:20px;}
+.privacy-wrap input[type="checkbox"]{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:#f0c040;cursor:pointer;}
+.privacy-wrap label{font-family:"Montserrat",sans-serif;font-size:12px;color:rgba(0,56,107,0.55);line-height:1.6;cursor:pointer;}
+.privacy-wrap a{color:#00386b;text-decoration:underline;}
+
+/* SUBMIT AREA */
+.submit-area{display:flex;align-items:center;gap:16px;margin-top:32px;flex-wrap:wrap;}
+.btn-submit{background:#00386b;color:white;border:none;cursor:pointer;padding:18px 52px;border-radius:6px;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;transition:background 0.3s,transform 0.2s;display:flex;align-items:center;gap:10px;}
+.btn-submit:hover{background:#1b4f8a;transform:translateY(-2px);}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.btn-wa-form{background:transparent;color:#00386b;border:1px solid rgba(0,56,107,0.18);cursor:pointer;padding:18px 32px;border-radius:6px;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.3s;}
+.btn-wa-form:hover{border-color:#25D366;color:#25D366;}
+.submit-note{font-family:"Montserrat",sans-serif;font-size:11px;color:rgba(0,56,107,0.4);line-height:1.6;}
+
+/* SUCCESS MESSAGE */
+#success-msg{display:none;background:rgba(240,192,64,0.08);border:1px solid rgba(240,192,64,0.4);border-radius:8px;padding:32px;text-align:center;margin-top:24px;}
+#success-msg.show{display:block;}
+#success-msg h3{font-family:"Playfair Display",serif;font-size:26px;color:#00386b;margin-bottom:8px;}
+#success-msg p{font-family:"Montserrat",sans-serif;font-size:13px;color:rgba(0,56,107,0.6);}
+
+/* TRUST BADGES */
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:64px;}
+.trust-card{background:white;border:1px solid rgba(0,56,107,0.07);border-radius:8px;padding:24px;display:flex;align-items:flex-start;gap:16px;}
+.trust-icon{width:40px;height:40px;background:rgba(240,192,64,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.trust-icon .material-symbols-outlined{font-size:20px;color:#f0c040;}
+.trust-title{font-family:"Montserrat",sans-serif;font-size:12px;font-weight:700;color:#00386b;margin-bottom:4px;}
+.trust-desc{font-family:"Montserrat",sans-serif;font-size:12px;color:rgba(0,56,107,0.5);line-height:1.5;}
+
+/* VISUAL ANCHOR */
+.visual-anchor{position:relative;margin-left:calc(-50vw + 600px);width:100vw;height:360px;overflow:hidden;margin-bottom:0;}
+.visual-anchor img{width:100%;height:100%;object-fit:cover;filter:brightness(0.45);}
+.visual-anchor-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;}
+.visual-anchor-text blockquote{font-family:"Playfair Display",serif;font-style:italic;font-size:30px;color:white;max-width:600px;line-height:1.5;}
+
+/* FOOTER */
+#footer{position:relative;margin-left:calc(-50vw + 600px);width:100vw;background:#000d1f;padding:48px 0;}
+.footer-inner{width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 56px;}
+.footer-logo{font-family:"Playfair Display",serif;font-size:21px;font-weight:700;color:#f0c040;text-decoration:none;}
+.footer-links{display:flex;gap:28px;list-style:none;}
+.footer-links a{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.28);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:#f0c040;}
+.footer-copy{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.15);}
+
+/* WHATSAPP */
+.wa-btn{position:fixed;bottom:30px;right:calc(50vw - 600px + 30px);width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:400;transition:transform 0.3s;animation:waPulse 2.5s infinite;}
+.wa-btn:hover{transform:scale(1.1);}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.4);}50%{box-shadow:0 0 0 12px rgba(37,211,102,0);}}
+
+/* REVEAL */
+.reveal{opacity:0;transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1);}
+.reveal.up{transform:translateY(36px);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.12s;}.d2{transition-delay:0.24s;}.d3{transition-delay:0.36s;}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <img src="images/logo.png" id="pre-logo" alt="Logo"/>
+  <div class="pre-title">Fiore D'Amalfi</div>
+  <div class="pre-sub" data-it="Prenota" data-en="Book">Prenota</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" class="nav-logo-img" alt="Logo"/>
+      <span class="nav-logo-text">Fiore D'Amalfi</span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html" data-it="Home" data-en="Home">Home</a>
+        <a class="nav-link" href="appartamenti.html" data-it="Appartamenti" data-en="Apartments">Appartamenti</a>
+        <a class="nav-link" href="storia.html" data-it="La nostra storia" data-en="Our story">La nostra storia</a>
+        <a class="nav-link" href="esplora.html" data-it="Esplora" data-en="Explore">Esplora</a>
+        <a class="nav-link" href="faq.html" data-it="FAQ" data-en="FAQ">FAQ</a>
+      </div>
+      <div class="lang-wrap">
+        <button class="lang-btn active" onclick="setLang('it',this)">IT</button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+      </div>
+      <a class="nav-btn" href="prenota.html" style="text-decoration:none;display:inline-block;" data-it="Prenota" data-en="Book">Prenota</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmqEBPoA9pgzmulB-d40O1ua3ty2zaGk739Vgs49nIHsJUjU1Ehe96_2ipjF-TxCLzOwGk1_RfSx0Qj4HGxVJVAfMAgp0BEQpnnBRc7hPPJNJd3Iw5m8cXVj4iyQhNqIFwHmkErWAEfxbqltuvVnQOA0f8nK_8GjplywdAdigVhHD1qlHA9ZzPu_WTrDtwbE4lUJos9brnCbgSsE19JQnFbOxAdWT8voMG89biWR8uLxUBjLp7ocCavG5rQtO3GdT1UxzqRpiSmmw" alt="Pogerola, Amalfi"/>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-kicker" data-it="Prenotazione diretta · Zero commissioni" data-en="Book Direct · No Booking Fees">Prenotazione diretta · Zero commissioni</span>
+    <h1 class="hero-title"><span data-it="Prenota il tuo soggiorno" data-en="Book Your Stay">Prenota il tuo soggiorno</span></h1>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="page-body">
+
+  <!-- STEP INDICATOR -->
+  <div class="steps reveal up">
+    <div class="step">
+      <div class="step-num active" id="step1-num">1</div>
+      <span class="step-label active" id="step1-label">Appartamento</span>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step">
+      <div class="step-num todo" id="step2-num">2</div>
+      <span class="step-label todo" id="step2-label">Date</span>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step">
+      <div class="step-num todo" id="step3-num">3</div>
+      <span class="step-label todo" id="step3-label">Dati e invio</span>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip reveal up d1">
+    <div class="trust-card">
+      <div class="trust-icon"><span class="material-symbols-outlined">no_transfer</span></div>
+      <div>
+        <div class="trust-title" data-it="Zero commissioni" data-en="No Booking Fees">Zero commissioni</div>
+        <div class="trust-desc" data-it="Prenotazione diretta con noi — nessuna piattaforma di mezzo, nessun costo extra." data-en="Book directly with us — no middlemen, no hidden charges.">Prenotazione diretta con noi — nessuna piattaforma di mezzo, nessun costo extra.</div>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon"><span class="material-symbols-outlined">reply_all</span></div>
+      <div>
+        <div class="trust-title" data-it="Risposta entro 24h" data-en="Reply Within 24 Hours">Risposta entro 24h</div>
+        <div class="trust-desc">Ti confermiamo la disponibilità e i dettagli del pagamento della acconto rapidamente.</div>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon"><span class="material-symbols-outlined">handshake</span></div>
+      <div>
+        <div class="trust-title" data-it="Pagamento sicuro" data-en="Secure Payment">Pagamento sicuro</div>
+        <div class="trust-desc" data-it="Acconto del 30% tramite bonifico o PayPal. Saldo all'arrivo." data-en="30% deposit by bank transfer or PayPal. Balance on arrival.">Acconto del 30% tramite bonifico o PayPal. Saldo all'arrivo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 1: APPARTAMENTO -->
+  <div class="reveal up">
+    <h2 style="font-family:'Playfair Display',serif;font-size:36px;color:#00386b;margin-bottom:8px;" data-it="Quale appartamento?" data-en="Which apartment?">Quale appartamento?</h2>
+    <p style="font-family:'Montserrat',sans-serif;font-size:13px;color:rgba(0,56,107,0.5);margin-bottom:28px;">Seleziona quello che fa per te — puoi sempre cambiarla nel messaggio.</p>
+    <div class="apt-selector" id="apt-selector">
+      <div class="apt-option selected" onclick="selectApt(this,'Rosa')">
+        <input type="radio" name="apt" value="Rosa" checked/>
+        <div class="apt-option-check"></div>
+        <div class="apt-option-icon"><span class="material-symbols-outlined">bedroom_parent</span></div>
+        <h3>🌸 Appartamento Rosa</h3>
+        <p>Piano inferiore · cucina, soggiorno, camera, bagno, balcone con vista mare.</p>
+        <span class="apt-option-badge">2–3 ospiti</span>
+      </div>
+      <div class="apt-option" onclick="selectApt(this,'Zagara')">
+        <input type="radio" name="apt" value="Zagara"/>
+        <div class="apt-option-check"></div>
+        <div class="apt-option-icon"><span class="material-symbols-outlined">villa</span></div>
+        <h3>🍊 Appartamento Zagara</h3>
+        <p>Piano superiore · più camere, soggiorno ampio, cucina, balcone panoramico.</p>
+        <span class="apt-option-badge">fino a 6 ospiti</span>
+      </div>
+      <div class="apt-option" onclick="selectApt(this,'Entrambi')">
+        <input type="radio" name="apt" value="Entrambi"/>
+        <div class="apt-option-check"></div>
+        <div class="apt-option-icon"><span class="material-symbols-outlined">holiday_village</span></div>
+        <h3 data-it="Intera struttura" data-en="Entire property">Intera struttura</h3>
+        <p>Entrambi gli appartamenti — giardino privato, ingresso dedicato, massima privacy.</p>
+        <span class="apt-option-badge">fino a 6 ospiti totali</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: CALENDARIO -->
+  <div class="reveal up" id="cal-section">
+    <h2 style="font-family:'Playfair Display',serif;font-size:36px;color:#00386b;margin-bottom:8px;" data-it="Quando vorresti venire?" data-en="When would you like to visit?">Quando vorresti venire?</h2>
+    <p style="font-family:'Montserrat',sans-serif;font-size:13px;color:rgba(0,56,107,0.5);margin-bottom:28px;">Clicca sul giorno di arrivo, poi sul giorno di partenza.</p>
+
+    <div class="calendar-wrap">
+      <div class="calendar-header">
+        <div class="cal-month" id="cal-month-label">—</div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">&#8592;</button>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">&#8594;</button>
+        </div>
+      </div>
+      <div class="calendar-body">
+        <div class="cal-days-header">
+          <div class="cal-day-name">Lun</div>
+          <div class="cal-day-name">Mar</div>
+          <div class="cal-day-name">Mer</div>
+          <div class="cal-day-name">Gio</div>
+          <div class="cal-day-name">Ven</div>
+          <div class="cal-day-name">Sab</div>
+          <div class="cal-day-name">Dom</div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div class="cal-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#f0c040;"></div> Selezionato</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(240,192,64,0.2);"></div> Intervallo</div>
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(0,56,107,0.07);"></div> Non disponibile</div>
+        <div class="legend-item"><div class="legend-dot" style="border:1px solid rgba(0,56,107,0.2);"></div> Disponibile</div>
+      </div>
+    </div>
+
+    <!-- DATES SUMMARY -->
+    <div class="dates-summary">
+      <div class="date-box" id="box-checkin">
+        <span class="date-box-label" data-it="Arrivo" data-en="Check-in">Arrivo</span>
+        <div class="date-box-value placeholder" id="val-checkin">Seleziona una data</div>
+      </div>
+      <div class="date-box" id="box-checkout">
+        <span class="date-box-label" data-it="Partenza" data-en="Check-out">Partenza</span>
+        <div class="date-box-value placeholder" id="val-checkout">Seleziona una data</div>
+      </div>
+    </div>
+    <div id="nights-info" style="margin-bottom:48px;display:none;">
+      <span class="nights-badge">
+        <span class="material-symbols-outlined" style="font-size:16px;">nights_stay</span>
+        <span id="nights-count">0</span> notti selezionate
+      </span>
+    </div>
+  </div>
+
+  <!-- STEP 3: FORM -->
+  <div class="form-section reveal up">
+    <h2 class="form-title" data-it="I tuoi dati" data-en="Your Details">I tuoi dati</h2>
+    <p class="form-sub">Compilalo — ti risponderemo entro 24 ore. Per confermare la prenotazione è richiesto un acconto del 30%, da versare tramite bonifico bancario o PayPal. Il saldo restante verrà effettuato all'arrivo.</p>
+
+    <form id="booking-form" method="POST">
+
+      <!-- Hidden fields populated by JS -->
+      <input type="hidden" name="appartamento" id="f-apt" value="Rosa"/>
+      <input type="hidden" name="checkin" id="f-checkin" value=""/>
+      <input type="hidden" name="checkout" id="f-checkout" value=""/>
+      <input type="hidden" name="notti" id="f-notti" value=""/>
+      <input type="hidden" name="_subject" value="Nuova richiesta di prenotazione — Fiore D'Amalfi"/>
+      <input type="hidden" name="_language" value="it"/>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="nome" data-it="Nome *" data-en="First name *">Nome *</label>
+          <input class="form-input" type="text" id="nome" name="nome" placeholder="Il tuo nome" required/>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="cognome" data-it="Cognome *" data-en="Last name *">Cognome *</label>
+          <input class="form-input" type="text" id="cognome" name="cognome" placeholder="Il tuo cognome" required/>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="email">Email *</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="la@tuaemail.com" required/>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="telefono" data-it="Telefono" data-en="Phone">Telefono</label>
+          <input class="form-input" type="tel" id="telefono" name="telefono" placeholder="+39 ..."/>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="ospiti" data-it="Numero di ospiti *" data-en="Number of guests *">Numero di ospiti *</label>
+          <select class="form-input" id="ospiti" name="ospiti" required>
+            <option value="">Seleziona</option>
+            <option>1 ospite</option>
+            <option>2 ospiti</option>
+            <option>3 ospiti</option>
+            <option>4 ospiti</option>
+            <option>5 ospiti</option>
+            <option>6 ospiti</option>
+            <option>7 ospiti</option>
+            <option>8 ospiti</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="nazione" data-it="Nazione" data-en="Country">Nazione</label>
+          <input class="form-input" type="text" id="nazione" name="nazione" placeholder="Italia"/>
+        </div>
+        <div class="form-field full">
+          <label class="form-label" for="messaggio" data-it="Messaggio (opzionale)" data-en="Message (optional)">Messaggio (opzionale)</label>
+          <textarea class="form-input" id="messaggio" name="messaggio" placeholder="Esigenze particolari, domande, o semplicemente presentati..."></textarea>
+        </div>
+      </div>
+
+      <div class="privacy-wrap">
+        <input type="checkbox" id="privacy" name="privacy" required/>
+        <label for="privacy">Acconsento al trattamento dei dati personali per la gestione della richiesta, in conformità alla <a href="#" data-it="Privacy Policy" data-en="Privacy Policy">Privacy Policy</a>. I dati non saranno ceduti a terzi.</label>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="btn-submit" id="submit-btn">
+          <span class="material-symbols-outlined" style="font-size:18px;">send</span>
+          Invia richiesta di prenotazione
+        </button>
+        <a class="btn-wa-form" href="https://wa.me/393922116141?text=Ciao!%20Vorrei%20prenotare%20l'appartamento%20di%20Fiore%20D'Amalfi.%20Potete%20aiutarmi?" target="_blank">
+          <svg fill="currentColor" height="16" width="16" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Preferisci WhatsApp?
+        </a>
+      </div>
+      <p class="submit-note" style="margin-top:16px;">Dopo l'invio ti risponderemo entro 24 ore. Per confermare la prenotazione è richiesto un acconto del 30%, da versare tramite bonifico bancario o PayPal. Il saldo restante verrà effettuato all'arrivo.</p>
+    </form>
+
+    <div id="success-msg">
+      <h3>Richiesta inviata! 🎉</h3>
+      <p>Ti risponderemo entro 24 ore all'indirizzo email che hai indicato. Ci vediamo presto a Pogerola!</p>
+    </div>
+  </div>
+
+</div><!-- end page-body -->
+
+<!-- VISUAL ANCHOR -->
+<div class="visual-anchor">
+  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkdPCNm3LtJ93r7oK5QTzkrxeW2iWH_MSmOiC9zjbL_NKwhbxpX8UC0LoiymVbwXoOcVSQY1opqrwjU38yhmNhR2jaWT-QiXPOHHkJvb8j9zcb-26UnDuYyHVnK8BvgrdoJPnXKwGzarIeMaub34c3xJCIK9A_NYYyeDByrBql5N7H0n7BDmoAS3cRuDWrnuxN49z-6THGzoJZ3huM699EuakByhada6jslMzbsX5-8JYUFIva7OvjA6aS9mA9opo-T0buSlAWl0w" alt="Costiera Amalfitana"/>
+  <div class="visual-anchor-text">
+    <blockquote>"La bellezza del mare si riflette nel silenzio di questi luoghi."</blockquote>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html">Fiore D'Amalfi</a>
+    <ul class="footer-links">
+      <li><a href="#" data-it="Privacy Policy" data-en="Privacy Policy">Privacy Policy</a></li>
+      <li><a href="prenota.html" data-it="Prenota" data-en="Book">Prenota</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#" data-it="Contatti" data-en="Contact Us">Contatti</a></li>
+    </ul>
+    <span class="footer-copy" data-it="© 2025 Fiore D'Amalfi · Pogerola, Amalfi" data-en="© 2025 Fiore D'Amalfi · Pogerola, Amalfi">© 2025 Fiore D'Amalfi · Pogerola, Amalfi</span>
+  </div>
+</div>
+</div>
+
+<a class="wa-btn" href="https://wa.me/393922116141?text=Ciao!%20Vorrei%20prenotare%20l'appartamento%20di%20Fiore%20D'Amalfi." target="_blank">
+  <svg fill="white" height="26" width="26" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Preloader
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('preloader').classList.add('hide'),2000));
+
+// Progress + navbar
+window.addEventListener('scroll',()=>{
+  document.getElementById('progress').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Reveal
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ── CONEXIÓN CON EL BACK END
+// Vacío = misma dirección que la página (Spring Boot sirve la web y la API juntas).
+// Si algún día el front se publica en otro dominio, aquí va la URL del back end.
+const API_BASE = '';
+
+// ── APARTMENT SELECTOR
+function selectApt(el, name) {
+  document.querySelectorAll('.apt-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('f-apt').value = name;
+  updateWaLink();
+  loadAvailability(); // cada apartamento tiene sus propias fechas ocupadas
+}
+
+// ── CALENDAR
+// Noches ocupadas ('YYYY-MM-DD'), cargadas desde el back end.
+let BOOKED = new Set();
+let calYear, calMonth, checkin=null, checkout=null;
+const MONTHS_IT = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const DAYS_SHORT = ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+
+async function loadAvailability() {
+  const apt = document.getElementById('f-apt').value.toLowerCase();
+  try {
+    const res = await fetch(`${API_BASE}/api/apartamentos/${encodeURIComponent(apt)}/disponibilidad`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    BOOKED = new Set(data.nochesOcupadas);
+  } catch (err) {
+    console.warn('No se pudo cargar la disponibilidad:', err);
+    BOOKED = new Set();
+  }
+  // Si las fechas ya elegidas chocan con el nuevo apartamento, se borran.
+  if (checkin && checkout && rangeHasBooked(checkin, checkout)) {
+    checkin = null; checkout = null;
+    clearDateFields();
+  }
+  renderCal();
+  updateDateBoxes();
+}
+
+/** ¿Hay alguna noche ocupada entre la llegada (incluida) y la salida (excluida)? */
+function rangeHasBooked(from, to) {
+  for (let d = new Date(from); d < to; d.setDate(d.getDate() + 1)) {
+    if (BOOKED.has(formatDate(d))) return true;
+  }
+  return false;
+}
+
+function clearDateFields() {
+  document.getElementById('f-checkin').value = '';
+  document.getElementById('f-checkout').value = '';
+  document.getElementById('f-notti').value = '';
+}
+
+function initCal() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  renderCal();
+}
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if(calMonth > 11) { calMonth=0; calYear++; }
+  if(calMonth < 0) { calMonth=11; calYear--; }
+  renderCal();
+}
+
+function renderCal() {
+  document.getElementById('cal-month-label').textContent = MONTHS_IT[calMonth] + ' ' + calYear;
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const first = new Date(calYear, calMonth, 1);
+  const last  = new Date(calYear, calMonth+1, 0);
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  // Day of week for first (Mon=0)
+  let startDow = first.getDay(); // 0=Sun
+  startDow = startDow === 0 ? 6 : startDow - 1; // convert to Mon=0
+
+  // Empty cells
+  for(let i=0;i<startDow;i++) {
+    const el=document.createElement('div');
+    el.className='cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for(let d=1;d<=last.getDate();d++) {
+    const date = new Date(calYear,calMonth,d);
+    date.setHours(0,0,0,0);
+    const dateStr = formatDate(date);
+    const el=document.createElement('div');
+    el.textContent=d;
+
+    const isPast = date < today;
+    const isBooked = BOOKED.has(dateStr);
+    // Una noche ocupada sí puede ser día de SALIDA: el huésped se va esa mañana.
+    const canBeCheckout = checkin && !checkout && date > checkin && !rangeHasBooked(checkin, date);
+    const isCheckoutDay = checkout && date.getTime()===checkout.getTime();
+
+    if(isPast || (isBooked && !canBeCheckout && !isCheckoutDay)) {
+      el.className='cal-day booked';
+    } else {
+      el.className='cal-day available';
+      if(date.getTime()===today.getTime()) el.classList.add('today');
+      // Range highlight
+      if(checkin && checkout) {
+        if(date.getTime()===checkin.getTime()) el.classList.add('checkin');
+        else if(date.getTime()===checkout.getTime()) el.classList.add('checkout');
+        else if(date>checkin && date<checkout) el.classList.add('range');
+      } else if(checkin && date.getTime()===checkin.getTime()) {
+        el.classList.add('checkin');
+      }
+      el.onclick=()=>selectDate(date);
+    }
+    grid.appendChild(el);
+  }
+}
+
+function selectDate(date) {
+  const dateIsBooked = BOOKED.has(formatDate(date));
+  if(!checkin || (checkin && checkout)) {
+    if (dateIsBooked) return; // no se puede llegar en una noche ocupada
+    checkin=date; checkout=null;
+  } else {
+    if(date<=checkin || rangeHasBooked(checkin, date)) {
+      // Fecha anterior, o el rango atraviesa noches ocupadas: empieza de nuevo desde aquí.
+      if (dateIsBooked) return;
+      checkin=date; checkout=null;
+    } else {
+      checkout=date;
+    }
+  }
+  if (!checkout) clearDateFields();
+  renderCal();
+  updateDateBoxes();
+  updateSteps();
+}
+
+function updateDateBoxes() {
+  const ci=document.getElementById('val-checkin');
+  const co=document.getElementById('val-checkout');
+  const bc=document.getElementById('box-checkin');
+  const bo=document.getElementById('box-checkout');
+  const ni=document.getElementById('nights-info');
+
+  if(checkin) {
+    ci.textContent=formatDateIT(checkin);
+    ci.className='date-box-value';
+    bc.classList.add('has-date');
+    document.getElementById('f-checkin').value=formatDate(checkin);
+  } else {
+    ci.textContent='Seleziona una data';
+    ci.className='date-box-value placeholder';
+    bc.classList.remove('has-date');
+  }
+
+  if(checkout) {
+    co.textContent=formatDateIT(checkout);
+    co.className='date-box-value';
+    bo.classList.add('has-date');
+    document.getElementById('f-checkout').value=formatDate(checkout);
+    const nights=Math.round((checkout-checkin)/(1000*60*60*24));
+    document.getElementById('nights-count').textContent=nights;
+    document.getElementById('f-notti').value=nights;
+    ni.style.display='block';
+    updateWaLink();
+  } else {
+    co.textContent='Seleziona una data';
+    co.className='date-box-value placeholder';
+    bo.classList.remove('has-date');
+    ni.style.display='none';
+  }
+}
+
+function updateSteps() {
+  const s2n=document.getElementById('step2-num');
+  const s2l=document.getElementById('step2-label');
+  const s3n=document.getElementById('step3-num');
+  const s3l=document.getElementById('step3-label');
+
+  if(checkin) {
+    s2n.className='step-num active'; s2l.className='step-label active';
+  }
+  if(checkin && checkout) {
+    s2n.className='step-num done'; s2l.className='step-label active';
+    s2n.textContent='✓';
+    s3n.className='step-num active'; s3l.className='step-label active';
+  }
+}
+
+function formatDate(d) {
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function formatDateIT(d) {
+  return d.getDate()+' '+MONTHS_IT[d.getMonth()]+' '+d.getFullYear();
+}
+
+function updateWaLink() {
+  const apt = document.getElementById('f-apt').value;
+  const ci  = document.getElementById('f-checkin').value;
+  const co  = document.getElementById('f-checkout').value;
+  let msg = `Ciao! Vorrei prenotare l\'appartamento ${apt} di Fiore D'Amalfi`;
+  if(ci && co) msg += ` dal ${ci} al ${co}`;
+  msg += `. Potete confermare la disponibilità?`;
+  const waLink = `https://wa.me/393922116141?text=${encodeURIComponent(msg)}`;
+  document.querySelectorAll('.btn-wa-form, .wa-btn').forEach(a=>a.href=waLink);
+}
+
+// ── FORM SUBMIT → POST /api/reservas
+const SUBMIT_LABEL = document.getElementById('submit-btn').innerHTML;
+
+function showFormError(text) {
+  let box = document.getElementById('form-error');
+  if (!box) {
+    box = document.createElement('p');
+    box.id = 'form-error';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'margin-top:16px;padding:14px 18px;border-radius:8px;background:#fdecea;color:#8a1c1c;font-family:"Montserrat",sans-serif;font-size:13px;line-height:1.5;';
+    document.getElementById('submit-btn').parentElement.after(box);
+  }
+  box.textContent = text;
+  box.style.display = text ? 'block' : 'none';
+}
+
+// Nombres de los campos del back end → etiquetas para el usuario
+const FIELD_LABELS = {
+  nombre:'Nome', apellido:'Cognome', email:'Email', telefono:'Telefono', huespedes:'Numero di ospiti',
+  pais:'Nazione', mensaje:'Messaggio', privacidad:'Privacy', checkIn:'Data di arrivo', checkOut:'Data di partenza'
+};
+
+document.getElementById('booking-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  showFormError('');
+
+  if (!checkin || !checkout) {
+    showFormError('Seleziona le date di arrivo e partenza nel calendario.');
+    document.getElementById('cal-section').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="material-symbols-outlined" style="font-size:18px;animation:spin 1s linear infinite">progress_activity</span> Invio in corso...';
+
+  const f = this.elements;
+  const body = {
+    apartamento: f['appartamento'].value.toLowerCase(),
+    checkIn: f['checkin'].value,
+    checkOut: f['checkout'].value,
+    nombre: f['nome'].value,
+    apellido: f['cognome'].value,
+    email: f['email'].value,
+    telefono: f['telefono'].value,
+    huespedes: parseInt(f['ospiti'].value, 10) || 0, // "3 ospiti" → 3
+    pais: f['nazione'].value,
+    mensaje: f['messaggio'].value,
+    privacidad: f['privacy'].checked
+  };
+
+  try {
+    const res = await fetch(`${API_BASE}/api/reservas`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+      body: JSON.stringify(body)
+    });
+    if (res.ok) {
+      this.style.display='none';
+      document.getElementById('success-msg').classList.add('show');
+      window.scrollTo({top:document.getElementById('success-msg').offsetTop-100,behavior:'smooth'});
+      return;
+    }
+    // Error: el back end responde con { detail, campos? }
+    const problem = await res.json().catch(() => ({}));
+    if (problem.campos) {
+      const lines = Object.entries(problem.campos).map(([k, v]) => `${FIELD_LABELS[k] || k}: ${v}`);
+      showFormError('Controlla questi campi — ' + lines.join(' · '));
+    } else if (res.status === 409) {
+      showFormError('Le date scelte non sono più disponibili. Scegline altre nel calendario.');
+      loadAvailability();
+    } else {
+      showFormError(problem.detail || 'Si è verificato un errore. Riprova o scrivici su WhatsApp.');
+    }
+  } catch(err) {
+    showFormError('Errore di connessione. Riprova o scrivici su WhatsApp.');
+  }
+  btn.disabled=false;
+  btn.innerHTML=SUBMIT_LABEL;
+});
+
+// Init
+initCal();
+updateWaLink();
+loadAvailability();
+
+
+// Spin animation
+const style=document.createElement('style');
+style.textContent='@keyframes spin{to{transform:rotate(360deg);}}';
+document.head.appendChild(style);
+
+// ── FULL TRANSLATION SYSTEM ──
+const translations = {
+  it: {
+    // GENERAL
+    'prenota-btn': 'Prenota',
+    'prenota-now': 'Prenota Ora',
+    // INDEX
+    'idx-eyebrow': 'Pogerola · Comune di Amalfi',
+    'idx-subtitle': 'Un luogo dove il tempo rallenta, e l\u2019amore resta.',
+    'idx-arrivo': 'Arrivo',
+    'idx-partenza': 'Partenza',
+    'idx-ospiti-label': 'Ospiti',
+    'idx-verifica': 'Verifica Disponibilit\u00e0',
+    'idx-servizi-eyebrow': 'Cosa offriamo',
+    'idx-servizi-title': 'I Nostri Servizi',
+    'idx-storia-eyebrow': 'La nostra storia',
+    'idx-storia-title': 'Una casa nata dall\u2019amore',
+    'idx-storia-btn': 'Scopri la nostra storia \u2192',
+    'idx-apt-eyebrow': 'Scegli il tuo rifugio',
+    'idx-apt-title': 'I Nostri Appartamenti',
+    'idx-rec-eyebrow': 'Cosa dicono i nostri ospiti',
+    'idx-rec-title': 'Recensioni',
+    'idx-cta-eyebrow': 'Pogerola, Amalfi',
+    'idx-cta-title': 'Sentiti a casa\u2026 ma con vista Costiera',
+    'idx-cta-sub': 'Soggiorna da Fiore D\u2019Amalfi e vivi un\u2019esperienza indimenticabile tra mare, luce e relax.',
+    // APPARTAMENTI
+    'apt-kicker': 'Pogerola · Amalfi',
+    'apt-hero-title': 'A P P A R T A M E N T I',
+    'apt-hero-sub': 'Due rifugi, una storia di famiglia.',
+    'apt-intro': 'Scegli il tuo rifugio sulla Costiera Amalfitana, tra luce, profumi e il blu del mare.',
+    'apt-stat1-l': 'Appartamenti',
+    'apt-stat2-l': 'Max ospiti',
+    'apt-stat3-l': 'Ricordi',
+    'apt-section-eyebrow': 'I nostri spazi',
+    'apt-section-title': 'Scegli il tuo rifugio',
+    'rosa-tag': 'Piano superiore',
+    'rosa-name': '🌸 Rosa',
+    'rosa-subtitle': 'Intimità, luce e quiete sul mare',
+    'rosa-capacity': '2–3 Ospiti · Piano superiore',
+    'rosa-desc': 'Rosa è uno spazio raccolto, pensato per chi cerca calma, luce e bellezza essenziale.',
+    'rosa-btn': 'Prenota Rosa',
+    'zagara-tag': 'Piano inferiore',
+    'zagara-name': '🍊 Zagara',
+    'zagara-subtitle': 'Spazio, luce e momenti da condividere',
+    'zagara-capacity': 'Fino a 6 Ospiti · Piano inferiore',
+    'zagara-desc': 'Zagara nasce per accogliere più di un viaggio. È uno spazio pensato per stare insieme.',
+    'zagara-btn': 'Prenota Zagara',
+    'cta-title-apt': 'Sentiti a casa\u2026 ma con vista Costiera',
+    'cta-sub-apt': 'Soggiorna da Fiore D\u2019Amalfi e vivi un\u2019esperienza indimenticabile tra mare, luce e relax.',
+    // FAQ
+    'faq-kicker': 'Tutto quello che devi sapere',
+    'faq-title': 'Domande Frequenti',
+    // ESPLORA
+    'esp-kicker': 'Benvenuti a Pogerola',
+    'esp-title1': 'Dove Amalfi',
+    'esp-title2': 'tocca il Cielo',
+    'esp-sub': 'Sei in Via Sopramare. Davanti a te solo il blu, dietro il profumo dei castagneti.',
+    // PRENOTA
+    'pre-kicker': 'Prenotazione diretta · Zero commissioni',
+    'pre-title': 'Prenota il tuo soggiorno',
+    'pre-form-title': 'I tuoi dati',
+    'pre-form-sub': 'Compilalo — ti risponderemo entro 24 ore. Per confermare la prenotazione è richiesto un acconto del 30%, da versare tramite bonifico bancario o PayPal. Il saldo restante verrà effettuato all\u2019arrivo.',
+    // STORIA
+    'storia-kicker': 'Pogerola · Amalfi',
+    'storia-title': 'Una storia che si sente'
+  },
+  en: {
+    // GENERAL
+    'prenota-btn': 'Book Now',
+    'prenota-now': 'Book Now',
+    // INDEX
+    'idx-eyebrow': 'Pogerola · Municipality of Amalfi',
+    'idx-subtitle': 'A place where time slows down, and love remains.',
+    'idx-arrivo': 'Check In',
+    'idx-partenza': 'Check Out',
+    'idx-ospiti-label': 'Guests',
+    'idx-verifica': 'Check Availability',
+    'idx-servizi-eyebrow': 'What we offer',
+    'idx-servizi-title': 'Our Services',
+    'idx-storia-eyebrow': 'Our story',
+    'idx-storia-title': 'A house born from love',
+    'idx-storia-btn': 'Discover our story \u2192',
+    'idx-apt-eyebrow': 'Choose your retreat',
+    'idx-apt-title': 'Our Apartments',
+    'idx-rec-eyebrow': 'What our guests say',
+    'idx-rec-title': 'Reviews',
+    'idx-cta-eyebrow': 'Pogerola, Amalfi',
+    'idx-cta-title': 'Feel at home\u2026 with a Coast view',
+    'idx-cta-sub': 'Stay at Fiore D\u2019Amalfi and live an unforgettable experience between sea, light and relaxation.',
+    // APPARTAMENTI
+    'apt-kicker': 'Pogerola · Amalfi',
+    'apt-hero-title': 'A P A R T M E N T S',
+    'apt-hero-sub': 'Two retreats, one family story.',
+    'apt-intro': 'Choose your refuge on the Amalfi Coast, between light, fragrances and the blue of the sea.',
+    'apt-stat1-l': 'Apartments',
+    'apt-stat2-l': 'Max guests',
+    'apt-stat3-l': 'Memories',
+    'apt-section-eyebrow': 'Our spaces',
+    'apt-section-title': 'Choose your retreat',
+    'rosa-tag': 'Upper floor',
+    'rosa-name': '🌸 Rosa',
+    'rosa-subtitle': 'Intimacy, light and quiet by the sea',
+    'rosa-capacity': '2–3 Guests · Upper floor',
+    'rosa-desc': 'Rosa is an intimate space, designed for those seeking calm, light and essential beauty.',
+    'rosa-btn': 'Book Rosa',
+    'zagara-tag': 'Lower floor',
+    'zagara-name': '🍊 Zagara',
+    'zagara-subtitle': 'Space, light and moments to share',
+    'zagara-capacity': 'Up to 6 Guests · Lower floor',
+    'zagara-desc': 'Zagara was born to welcome more than one journey. A space designed to be together.',
+    'zagara-btn': 'Book Zagara',
+    'cta-title-apt': 'Feel at home\u2026 with a Coast view',
+    'cta-sub-apt': 'Stay at Fiore D\u2019Amalfi and live an unforgettable experience between sea, light and relaxation.',
+    // FAQ
+    'faq-kicker': 'Everything you need to know',
+    'faq-title': 'Frequently Asked Questions',
+    // ESPLORA
+    'esp-kicker': 'Welcome to Pogerola',
+    'esp-title1': 'Where Amalfi',
+    'esp-title2': 'touches the Sky',
+    'esp-sub': 'You are on Via Sopramare. In front of you only the blue, behind you the scent of chestnut trees.',
+    // PRENOTA
+    'pre-kicker': 'Direct booking · Zero commissions',
+    'pre-title': 'Book your stay',
+    'pre-form-title': 'Your details',
+    'pre-form-sub': 'Fill it in — we will reply within 24 hours. A 30% deposit is required to confirm the booking, payable by bank transfer or PayPal. The remaining balance is due upon arrival.',
+    // STORIA
+    'storia-kicker': 'Pogerola · Amalfi',
+    'storia-title': 'A story you can feel'
+  }
+};
+
+let currentLang = 'it';
+
+
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  document.querySelectorAll('[data-it]').forEach(function(el) {
+    if (el.tagName === 'INPUT' || el.tagName === 'SELECT') return;
+    var val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-it');
+    if (val) el.textContent = val;
+  });
+  document.documentElement.lang = lang;
+}
+
+</script>
+</body>
+</html>

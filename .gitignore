@@ -1,0 +1,17 @@
+# Copia del sitio tal como llegó (queda en el disco, no en el historial)
+_backup_original/
+
+# Archivos basura de macOS y Windows
+.DS_Store
+__MACOSX/
+Thumbs.db
+desktop.ini
+
+# Secretos: nunca se suben (enlaces de Airbnb, tokens, contraseñas)
+.env
+*.env
+application-prod.properties
+
+# Editores
+.idea/
+.vscode/

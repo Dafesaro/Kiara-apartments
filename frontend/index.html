@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1200"/>
+<title>Fiore D'Amalfi | Pogerola, Amalfi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 24;font-family:'Material Symbols Outlined';font-style:normal;display:inline-block;}
+html{background:#001c3a;}
+body{background:#FAFAF8;color:#1a1c1b;font-family:"Montserrat",sans-serif;-webkit-font-smoothing:antialiased;width:1200px;margin:0 auto;position:relative;}
+h1,h2,h3{font-family:"Playfair Display",serif;}
+
+/* ── PRELOADER ── */
+#preloader{position:fixed;inset:0;background:#001c3a;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.7s ease,visibility 0.7s ease;}
+#preloader.hide{opacity:0;visibility:hidden;}
+#preloader svg{width:120px;height:120px;stroke:#f0c040;stroke-width:2.5;fill:none;stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawLogo 1.8s ease forwards;}
+#preloader .pre-title{font-family:"Playfair Display",serif;font-size:28px;color:white;letter-spacing:4px;margin-top:28px;opacity:0;animation:fadeUp 0.7s ease 1.2s forwards;}
+#preloader .pre-sub{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5em;text-transform:uppercase;color:#f0c040;margin-top:10px;opacity:0;animation:fadeUp 0.7s ease 1.6s forwards;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── NAVBAR ── */
+#navbar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100vw;z-index:500;display:flex;align-items:center;justify-content:center;padding:24px 0;transition:background 0.4s,padding 0.4s,box-shadow 0.4s;}
+.nav-inner{width:1200px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;}
+#navbar.scrolled{background:rgba(255,255,255,0.97);padding:14px 0;box-shadow:0 2px 24px rgba(0,0,0,0.08);}
+#navbar.scrolled .nav-logo-text{color:#00386b;}
+#navbar.scrolled .nav-link{color:#00386b;}
+#navbar.scrolled .lang-btn{color:rgba(0,56,107,0.5);}
+#navbar.scrolled .lang-btn.active{color:#f0c040;}
+#navbar.scrolled .nav-btn{background:#f0c040;color:#001c3a;}
+
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-img{filter:invert(87%) sepia(31%) saturate(1069%) hue-rotate(2deg) brightness(105%) contrast(94%);}
+#navbar.scrolled .nav-logo-img{filter:invert(14%) sepia(72%) saturate(1200%) hue-rotate(196deg) brightness(50%) contrast(120%);}
+.nav-logo-text{font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:white;letter-spacing:-0.3px;transition:color 0.4s;}
+
+.nav-right{display:flex;align-items:center;gap:36px;}
+.nav-links{display:flex;gap:32px;}
+.nav-link{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.22em;color:white;text-decoration:none;text-transform:uppercase;position:relative;padding-bottom:3px;transition:color 0.3s;}
+.nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#f0c040;transition:width 0.35s ease;}
+.nav-link:hover::after,.nav-link.active::after{width:100%;}
+.lang-wrap{display:flex;align-items:center;gap:8px;}
+.lang-btn{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.55);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;padding-bottom:2px;transition:color 0.3s,border-color 0.3s;}
+.lang-btn.active{color:#f0c040;border-bottom-color:#f0c040;}
+.lang-sep{color:rgba(255,255,255,0.2);}
+.nav-btn{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);cursor:pointer;padding:11px 26px;border-radius:6px;transition:background 0.3s,transform 0.2s,color 0.3s,border-color 0.3s;}
+.nav-btn:hover{background:rgba(255,255,255,0.25);transform:scale(1.04);}
+
+/* ── HERO ── */
+#hero{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:100vh;min-height:700px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+#hero-img{position:absolute;top:0;left:0;width:100%;height:120%;object-fit:cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.1) 40%,rgba(0,0,0,0.6) 100%);}
+.hero-content{position:relative;z-index:10;text-align:center;padding-bottom:160px;}
+.hero-eyebrow{font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.6em;text-transform:uppercase;color:rgba(255,255,255,0.8);display:block;margin-bottom:18px;text-shadow:0 2px 16px rgba(0,0,0,0.4);opacity:0;animation:fadeUp 0.8s ease 2.2s forwards;}
+.hero-title{font-family:"Playfair Display",serif;font-size:108px;font-weight:700;color:white;line-height:0.95;letter-spacing:-4px;text-shadow:0 4px 40px rgba(0,0,0,0.35);margin-bottom:28px;overflow:hidden;}
+.hero-title-inner{display:block;opacity:0;transform:translateY(80px);animation:titleUp 1s cubic-bezier(0.16,1,0.3,1) 2.4s forwards;}
+.hero-subtitle{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:rgba(255,255,255,0.9);text-shadow:0 2px 16px rgba(0,0,0,0.3);line-height:1.5;opacity:0;animation:fadeUp 0.8s ease 2.8s forwards;}
+@keyframes titleUp{to{opacity:1;transform:translateY(0);}}
+
+/* BOOKING BAR */
+.booking-bar{position:absolute;bottom:40px;left:0;right:0;margin:0 auto;width:1080px;z-index:20;background:rgba(10,20,40,0.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:28px 40px;display:flex;align-items:flex-end;gap:32px;opacity:0;animation:fadeUp 0.8s ease 3.1s forwards;}
+.booking-field{display:flex;flex-direction:column;gap:10px;flex:1;}
+.booking-label{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#f0c040;}
+.booking-input{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.25);color:white;font-family:"Montserrat",sans-serif;font-size:14px;font-weight:500;padding:8px 0;outline:none;width:100%;transition:border-color 0.3s;}
+.booking-input:focus{border-bottom-color:#f0c040;}
+.booking-input option{color:#001c3a;}
+input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer;}
+.booking-btn{background:#f0c040;color:#001c3a;border:none;cursor:pointer;padding:16px 32px;border-radius:10px;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:900;letter-spacing:0.2em;text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;transition:background 0.3s,transform 0.2s;box-shadow:0 8px 24px rgba(240,192,64,0.3);}
+.booking-btn:hover{background:#fccb4a;transform:scale(1.02);}
+
+/* ── STATS ── */
+#stats{width:1200px;background:#00386b;padding:64px 0;display:flex;align-items:center;justify-content:center;}
+.stat-item{text-align:center;width:340px;padding:0 40px;border-right:1px solid rgba(255,255,255,0.1);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:"Playfair Display",serif;font-size:60px;font-weight:700;color:#f0c040;display:block;margin-bottom:10px;min-height:72px;line-height:72px;transition:opacity 0.4s;}
+.stat-label{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+
+/* ── SERVIZI ── */
+#servizi{width:1200px;background:#FAFAF8;padding:96px 80px;text-align:center;}
+.section-eyebrow{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.45em;text-transform:uppercase;color:rgba(0,56,107,0.35);display:block;margin-bottom:14px;}
+.section-title{font-family:"Playfair Display",serif;font-size:48px;color:#00386b;margin-bottom:56px;}
+.servizi-grid{background:#00386b;border-radius:20px;padding:64px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:48px 16px;}
+.servizio-item{display:flex;flex-direction:column;align-items:center;gap:16px;cursor:default;}
+.servizio-icon-wrap{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(240,192,64,0.2);display:flex;align-items:center;justify-content:center;transition:background 0.35s,transform 0.35s,border-color 0.35s;}
+.servizio-item:hover .servizio-icon-wrap{background:rgba(240,192,64,0.14);transform:translateY(-6px) scale(1.05);border-color:rgba(240,192,64,0.6);}
+.servizio-icon-wrap .material-symbols-outlined{font-size:30px;color:#f0c040;transition:transform 0.35s;}
+.servizio-item:hover .material-symbols-outlined{transform:scale(1.2);}
+.servizio-label{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.72);text-align:center;}
+
+/* ── STORIA ── */
+#storia{width:1200px;background:white;padding:96px 80px;display:flex;align-items:center;gap:80px;overflow:hidden;}
+.storia-text{width:520px;flex-shrink:0;}
+.storia-eyebrow{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.4em;text-transform:uppercase;color:rgba(0,56,107,0.35);display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+.storia-eyebrow::before{content:'';display:block;width:40px;height:2px;background:#f0c040;flex-shrink:0;}
+.storia-title{font-family:"Playfair Display",serif;font-size:48px;color:#00386b;line-height:1.1;margin-bottom:36px;}
+.storia-body{border-left:2px solid #f0c040;padding-left:24px;}
+.storia-body p{font-family:"Montserrat",sans-serif;font-size:15px;line-height:1.85;color:rgba(0,56,107,0.62);margin-bottom:18px;}
+.storia-body p:last-child{margin-bottom:0;}
+.storia-cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#00386b;text-decoration:none;padding-bottom:3px;border-bottom:2px solid #f0c040;transition:color 0.3s,gap 0.3s;}
+.storia-cta:hover{color:#f0c040;gap:16px;}
+.storia-img-wrap{flex:1;position:relative;height:560px;}
+.storia-img-main{position:absolute;top:0;right:0;width:490px;height:510px;border-radius:16px;overflow:hidden;box-shadow:0 32px 64px rgba(0,0,0,0.13);}
+.storia-img-main img{width:490px;height:510px;object-fit:cover;transition:transform 1.2s ease;}
+.storia-img-main:hover img{transform:scale(1.05);}
+
+/* ── APPARTAMENTI ── */
+#appartamenti{width:1200px;background:#f4f4f2;padding:96px 80px;text-align:center;}
+.apt-grid{display:flex;gap:32px;margin-top:52px;justify-content:center;}
+.apt-card{width:504px;background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.07);text-align:left;transition:box-shadow 0.35s,transform 0.35s;cursor:pointer;}
+.apt-card:hover{box-shadow:0 28px 60px rgba(0,0,0,0.13);transform:translateY(-6px);}
+.apt-img-wrap{width:504px;height:320px;overflow:hidden;}
+.apt-img-wrap img{width:504px;height:320px;object-fit:cover;transition:transform 1.2s ease;}
+.apt-card:hover .apt-img-wrap img{transform:scale(1.07);}
+.apt-body{padding:32px;}
+.apt-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.apt-name{font-family:"Playfair Display",serif;font-size:26px;color:#00386b;}
+.apt-badge{background:rgba(240,192,64,0.18);color:#001c3a;font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;padding:6px 14px;border-radius:99px;}
+.apt-desc{font-family:"Montserrat",sans-serif;font-size:14px;line-height:1.72;color:rgba(0,56,107,0.52);margin-bottom:24px;}
+.apt-footer{display:flex;align-items:center;justify-content:space-between;}
+.apt-icons{display:flex;gap:12px;}
+.apt-icons .material-symbols-outlined{font-size:20px;color:rgba(0,56,107,0.28);}
+.apt-link{font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#00386b;text-decoration:none;border-bottom:2px solid #f0c040;padding-bottom:2px;transition:color 0.3s;}
+.apt-link:hover{color:#f0c040;}
+
+/* ── RECENSIONE ── */
+#recensione{width:1200px;background:white;padding:96px 200px;text-align:center;}
+.stars{color:#f0c040;font-size:26px;letter-spacing:5px;display:block;margin-bottom:32px;}
+.recensione-text{font-family:"Playfair Display",serif;font-style:italic;font-size:30px;color:#00386b;line-height:1.55;margin-bottom:40px;font-weight:400;}
+.recensione-author{font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#00386b;}
+.recensione-place{font-family:"Montserrat",sans-serif;font-size:10px;color:rgba(0,56,107,0.35);letter-spacing:0.2em;text-transform:uppercase;margin-top:6px;}
+
+/* ── CTA ── */
+#cta{width:1200px;background:#00386b;padding:96px 80px;text-align:center;}
+.cta-eyebrow{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5em;text-transform:uppercase;color:#f0c040;display:block;margin-bottom:24px;}
+.cta-title{font-family:"Playfair Display",serif;font-size:52px;color:white;line-height:1.2;margin-bottom:20px;}
+.cta-sub{font-family:"Montserrat",sans-serif;font-size:15px;color:rgba(255,255,255,0.62);line-height:1.75;margin-bottom:48px;max-width:540px;margin-left:auto;margin-right:auto;}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:16px;}
+.cta-btn-primary{background:#f0c040;color:#001c3a;border:none;cursor:pointer;padding:18px 52px;border-radius:10px;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:900;letter-spacing:0.2em;text-transform:uppercase;transition:background 0.3s,transform 0.2s;box-shadow:0 8px 24px rgba(240,192,64,0.25);}
+.cta-btn-primary:hover{background:#fccb4a;transform:scale(1.04);}
+.cta-btn-secondary{background:transparent;color:white;border:1px solid rgba(255,255,255,0.28);cursor:pointer;padding:18px 52px;border-radius:10px;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:border-color 0.3s,color 0.3s;}
+.cta-btn-secondary:hover{border-color:#f0c040;color:#f0c040;}
+
+/* ── FOOTER ── */
+footer{width:1200px;background:#001c3a;padding:52px 80px;display:flex;align-items:center;justify-content:space-between;}
+.footer-logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:#f0c040;text-decoration:none;}
+.footer-links{display:flex;gap:32px;list-style:none;}
+.footer-links a{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:#f0c040;}
+.footer-copy{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.18);}
+
+/* ── WHATSAPP ── */
+.wa-btn{position:fixed;bottom:32px;right:calc(50% - 600px + 32px);width:64px;height:64px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(37,211,102,0.35);text-decoration:none;z-index:99;transition:transform 0.3s;animation:waPulse 2.5s infinite;}
+.wa-btn:hover{transform:scale(1.12);}
+.wa-tooltip{position:absolute;right:80px;background:white;color:#001c3a;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:10px 18px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.1);border:1px solid rgba(0,0,0,0.05);opacity:0;transition:opacity 0.3s;pointer-events:none;}
+.wa-btn:hover .wa-tooltip{opacity:1;}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.4);}50%{box-shadow:0 0 0 14px rgba(37,211,102,0);}}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal{opacity:0;transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1);}
+.reveal.up{transform:translateY(48px);}
+.reveal.left{transform:translateX(-48px);}
+.reveal.right{transform:translateX(48px);}
+.reveal.visible{opacity:1;transform:translate(0,0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}.d5{transition-delay:0.5s;}
+
+/* scroll progress bar */
+#progress{position:fixed;top:0;left:0;height:2px;background:#f0c040;z-index:1000;width:0%;transition:width 0.1s linear;}
+
+#footer{position:relative;margin-left:calc(-50vw + 600px);width:100vw;background:#000d1f;padding:48px 0;}
+.footer-inner{width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 60px;}
+.footer-logo{font-family:"Playfair Display",serif;font-size:21px;font-weight:700;color:#f0c040;text-decoration:none;}
+.footer-links{display:flex;gap:28px;list-style:none;}
+.footer-links a{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.28);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:#f0c040;}
+.footer-copy{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.15);}
+
+/* APT CARD COMING SOON */
+.apt-card.soon{position:relative;overflow:hidden;}
+.apt-card.soon::after{
+  content:'Prossimamente';
+  position:absolute;inset:0;
+  background:rgba(250,250,248,0.88);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  font-size:26px;
+  color:#00386b;
+  letter-spacing:2px;
+  z-index:5;
+  pointer-events:none;
+}
+.apt-card.soon .apt-img img{filter:grayscale(80%);}
+.apt-card.soon .apt-btn{pointer-events:none;opacity:0.3;}
+
+.apt-card.soon{position:relative;pointer-events:none;}
+.apt-card.soon::after{
+  content:'Prossimamente';
+  position:absolute;inset:0;
+  background:rgba(250,250,248,0.88);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Playfair Display",serif;
+  font-style:italic;font-size:24px;
+  color:#00386b;letter-spacing:2px;
+  border-radius:20px;
+  z-index:5;
+}
+.apt-card.soon .apt-img-wrap img{filter:grayscale(70%);}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <img src="images/logo.png" id="pre-logo" style="width:140px;height:140px;object-fit:contain;filter:invert(87%) sepia(31%) saturate(1069%) hue-rotate(2deg) brightness(105%) contrast(94%);opacity:0;animation:fadeUp 0.8s ease 0.3s forwards;"/>
+  <div class="pre-title">Fiore D'Amalfi</div>
+  <div class="pre-sub">Pogerola · Amalfi</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <img src="images/logo.png" class="nav-logo-img" alt="Logo Fiore D'Amalfi" style="width:40px;height:40px;object-fit:contain;transition:filter 0.4s;"/>
+      <span class="nav-logo-text">Fiore D'Amalfi</span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a class="nav-link active" href="index.html" data-it="Home" data-en="Home">Home</a>
+        <a class="nav-link" href="appartamenti.html">Appartamenti</a>
+        <a class="nav-link" href="storia.html" data-it="La nostra storia" data-en="Our story">La nostra storia</a>
+        <a class="nav-link" href="esplora.html" data-it="Esplora" data-en="Explore">Esplora</a>
+        <a class="nav-link" href="faq.html" data-it="FAQ" data-en="FAQ">FAQ</a>
+      </div>
+      <div class="lang-wrap">
+        <button class="lang-btn active" onclick="setLang('it',this)">IT</button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+      </div>
+      <a class="nav-btn" href="prenota.html" style="text-decoration:none;display:inline-block;" data-it="Prenota" data-en="Book">Prenota</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <img id="hero-img" src="images/rosa_hero.png" alt="Costiera Amalfitana"/>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow" data-it="Pogerola · Comune di Amalfi" data-en="Pogerola · Amalfi Coast, Italy">Pogerola · Comune di Amalfi</span>
+    <h1 class="hero-title"><span class="hero-title-inner">Fiore D'Amalfi</span></h1>
+    <p class="hero-subtitle" data-it="Appartamento Rosa disponibile · Zagara in arrivo" data-en="Rosa apartment available · Zagara opening soon">Appartamento Rosa disponibile · Zagara in arrivo</p>
+  </div>
+  <div class="booking-bar">
+    <div class="booking-field">
+      <label class="booking-label" data-it="Arrivo" data-en="Check-in">Arrivo</label>
+      <input class="booking-input" type="date"/>
+    </div>
+    <div class="booking-field">
+      <label class="booking-label" data-it="Partenza" data-en="Check-out">Partenza</label>
+      <input class="booking-input" type="date"/>
+    </div>
+    <div class="booking-field">
+      <label class="booking-label" data-it="Ospiti" data-en="Guests">Ospiti</label>
+      <select class="booking-input">
+        <option>1 ospite</option>
+        <option>2 ospiti</option>
+        <option>3 ospiti</option>
+      </select>
+    </div>
+    <button class="booking-btn" onclick="window.location.href='prenota.html'">
+      <span class="material-symbols-outlined" style="font-size:18px">search</span>
+      <span data-it="Verifica Disponibilità" data-en="Check Availability">Verifica Disponibilità</span>
+    </button>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stat-item reveal up">
+    <span class="stat-num" id="cnt-apt" data-target="1">0</span>
+    <span class="stat-label" data-it="Appartamento disponibile" data-en="Apartment available">Appartamento disponibile</span>
+  </div>
+  <div class="stat-item reveal up d2">
+    <span class="stat-num" id="cnt-guests" data-target="3">0</span>
+    <span class="stat-label" data-it="Ospiti (Apt. Rosa)" data-en="Guests (Rosa)">Ospiti (Apt. Rosa)</span>
+  </div>
+  <div class="stat-item reveal up d3">
+    <span class="stat-num" id="cnt-love">0</span>
+    <span class="stat-label" data-it="Amore nella casa" data-en="Love in every room">Amore nella casa</span>
+  </div>
+</section>
+
+<!-- SERVIZI -->
+<section id="servizi">
+  <span class="section-eyebrow reveal up" data-it="Cosa offriamo" data-en="What We Offer">Cosa offriamo</span>
+  <h2 class="section-title reveal up d1" data-it="I Nostri Servizi" data-en="Our Amenities">I Nostri Servizi</h2>
+  <div class="servizi-grid reveal up d2">
+    <div class="servizio-item"><div class="servizio-icon-wrap"><span class="material-symbols-outlined">waves</span></div><span class="servizio-label" data-it="Vista Mare" data-en="Sea View">Vista Mare</span></div>
+    <div class="servizio-item"><div class="servizio-icon-wrap"><span class="material-symbols-outlined">yard</span></div><span class="servizio-label" data-it="Giardino Privato" data-en="Private Garden">Giardino Privato</span></div>
+    <div class="servizio-item"><div class="servizio-icon-wrap"><span class="material-symbols-outlined">ac_unit</span></div><span class="servizio-label" data-it="Aria Condizionata" data-en="Air Conditioning">Aria Condizionata</span></div>
+    <div class="servizio-item"><div class="servizio-icon-wrap"><span class="material-symbols-outlined">cooking</span></div><span class="servizio-label" data-it="Cucina Attrezzata" data-en="Fully Equipped Kitchen">Cucina Attrezzata</span></div>
+    <div class="servizio-item"><div class="servizio-icon-wrap"><span class="material-symbols-outlined">local_parking</span></div><span class="servizio-label" data-it="Parcheggio Disponibile" data-en="Parking Available">Parcheggio Disponibile</span></div>
+    <div class="servizio-item"><div class="servizio-icon-wrap"><span class="material-symbols-outlined">wifi</span></div><span class="servizio-label" data-it="Wi-Fi Gratuito" data-en="Free Wi-Fi">Wi-Fi Gratuito</span></div>
+    <div class="servizio-item"><div class="servizio-icon-wrap"><span class="material-symbols-outlined">tv</span></div><span class="servizio-label" data-it="Smart TV" data-en="Smart TV">Smart TV</span></div>
+    <div class="servizio-item"><div class="servizio-icon-wrap"><span class="material-symbols-outlined">local_laundry_service</span></div><span class="servizio-label" data-it="Lavatrice" data-en="Washing machine">Lavatrice</span></div>
+  </div>
+</section>
+
+<!-- STORIA -->
+<section id="storia">
+  <div class="storia-text reveal left">
+    <div class="storia-eyebrow" data-it="La nostra storia" data-en="Our story" data-it="La nostra storia" data-en="Our story">La nostra storia</div>
+    <h2 class="storia-title" data-it="Una casa nata dall'amore" data-en="A house built on love">Una casa nata dall'amore</h2>
+    <div class="storia-body">
+      <p data-it="Ci sono luoghi che nascono per essere vissuti ogni giorno. E altri che nascono per essere ritrovati, quando se ne ha davvero bisogno. Fiore d'Amalfi è uno di questi." data-en="There are places born to be lived every day. And others born to be rediscovered, when you truly need them. Fiore d'Amalfi is one of these.">Ci sono luoghi che nascono per essere vissuti ogni giorno. E altri che nascono per essere ritrovati, quando se ne ha davvero bisogno. Fiore d'Amalfi è uno di questi.</p>
+      <p data-it="Sospesa sopra Amalfi, nella quiete di Pogerola, questa casa è stata costruita nel tempo, con pazienza e visione, come si costruiscono le cose destinate a durare. Non come dimora quotidiana, ma come rifugio. Un luogo dove tornare quando il mondo fuori diventava troppo veloce, troppo pieno." data-en="Suspended above Amalfi, in the quiet of Pogerola, this house was built over time, with patience and vision, as things meant to last are built. Not as an everyday home, but as a refuge. A place to return to when the outside world became too fast, too full.">Sospesa sopra Amalfi, nella quiete di Pogerola, questa casa è stata costruita nel tempo, con pazienza e visione, come si costruiscono le cose destinate a durare. Non come dimora quotidiana, ma come rifugio. Un luogo dove tornare quando il mondo fuori diventava troppo veloce, troppo pieno.</p>
+    </div>
+    <a class="storia-cta" href="storia.html" data-it="Scopri la nostra storia →" data-en="Discover our story →" href="storia.html">Scopri la nostra storia →</a>
+  </div>
+  <div class="storia-img-wrap reveal right">
+    <div class="storia-img-main">
+      <img src="images/rosa_terrazza3.png" alt="Fiore D\'Amalfi" alt="La casa"/>
+    </div>
+  </div>
+</section>
+
+<!-- APPARTAMENTI -->
+
+<!-- EDITORIAL IMAGE BREAK -->
+<div style="position:relative;margin-left:calc(-50vw + 600px);width:100vw;height:520px;overflow:hidden;">
+  <img src="images/rosa_caffe.png" alt="Fiore D'Amalfi — tramonto" 
+       style="width:100%;height:130%;object-fit:cover;object-position:center 30%;transform:translateY(0);transition:transform 0.1s linear;" 
+       id="editorial-img"/>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.5) 0%,transparent 60%);"></div>
+  <div style="position:absolute;bottom:48px;left:50%;transform:translateX(-50%);text-align:center;">
+    <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:28px;color:white;letter-spacing:1px;">
+      Un po' di mare e tutto passa.
+    </p>
+    <span style="font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.4em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-top:10px;display:block;">Pogerola · Amalfi</span>
+  </div>
+</div>
+<section id="appartamenti">
+  <span class="section-eyebrow reveal up" data-it="Scegli il tuo rifugio" data-en="Choose your retreat">Scegli il tuo rifugio</span>
+  <h2 class="section-title reveal up d1" data-it="I Nostri Appartamenti" data-en="Our Apartments">I Nostri Appartamenti</h2>
+  <div class="apt-grid">
+    <div class="apt-card reveal up d2">
+      <div class="apt-img-wrap"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjeVhIFQ_W_nJatDoNBZ_0s5GW7vmBvPoN6C1lOXT2OU4RID7sgZxC1Ub5J81DdORBSQCloL2bbl9eSiaIr4lY9rALmaB9c5JQhR81JqrUq-UUa4-BmOLZEjHb7ZEeJjMErchRMDPqObIlit4VXMyEGRMKiV_JpKBUSwRnFsxgSqoMa9fMxkIz-Co8ddRmBdpyThrUDxXXup2P8IMH9D8sT_hry4gFYnYZlHgLoAA1W_YKaC61YD3h9dUw_wzmjGHSnqL6UQwdpZ0" alt="Rosa"/></div>
+      <div class="apt-body">
+        <div class="apt-header">
+          <h3 class="apt-name">Appartamento Rosa</h3>
+          <span class="apt-badge" data-it="2-3 persone" data-en="2-3 people">2-3 persone</span>
+        </div>
+        <p class="apt-desc" data-it="Per chi cerca la bellezza nelle cose piccole. Una finestra sul mare, la luce del mattino, il tempo che finalmente rallenta." data-en="For those who find beauty in small things. A window to the sea, morning light, and time that finally slows down.">Per chi cerca la bellezza nelle cose piccole. Una finestra sul mare, la luce del mattino, il tempo che finalmente rallenta.</p>
+        <div class="apt-footer">
+          <div class="apt-icons"><span class="material-symbols-outlined">bed</span><span class="material-symbols-outlined">bathroom</span><span class="material-symbols-outlined">balcony</span></div>
+          <a class="apt-link" href="appartamenti.html" data-it="Scopri" data-en="Discover">Scopri</a>
+        </div>
+      </div>
+    </div>
+    <div class="apt-card reveal up d3 soon">
+      <div class="apt-img-wrap"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdjF1z3qAlTbDjCzI_wcKL2tKdfLYNhXKmN3l98nasW8FNi16821d-55N6XWKVTH9oHy3rycBwnt8KfUc38DEPr1Oimn28b4KIFqUZSEuGXUjPQI080ZWgYdaSQ3ct86ChPCByPC2zubTJ58fR57Yg9oZiuYZNuLjg64jEEVOstTtDcabUhVaiFj58oFRIECBisDM8xgj9HhiYxflgeEmgJ6-EXFKHagOeniSqI28eraoVAdGg081uW_t4jnrUdKtXhQOvL_tdSPU" alt="Zagara"/></div>
+      <div class="apt-body">
+        <div class="apt-header">
+          <h3 class="apt-name">Appartamento Zagara</h3>
+          <span class="apt-badge" data-it="fino a 6 persone" data-en="up to 6 people">fino a 6 persone</span>
+        </div>
+        <p class="apt-desc" data-it="Per chi vuole portare con sé le persone che ama. Spazio, calore, una terrazza da cui guardare il tramonto tutti insieme." data-en="For those who want to bring the people they love. Space, warmth, a terrace to watch the sunset together.">Per chi vuole portare con sé le persone che ama. Spazio, calore, una terrazza da cui guardare il tramonto tutti insieme.</p>
+        <div class="apt-footer">
+          <div class="apt-icons"><span class="material-symbols-outlined">bed</span><span class="material-symbols-outlined">bed</span><span class="material-symbols-outlined">bathroom</span><span class="material-symbols-outlined">balcony</span></div>
+          <a class="apt-link" href="appartamenti.html" data-it="Scopri" data-en="Discover">Scopri</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENSIONE -->
+<section id="recensione" style="width:1200px;background:white;padding:80px 0;overflow:hidden;">
+  <div style="text-align:center;margin-bottom:48px;" class="reveal up">
+    <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.45em;text-transform:uppercase;color:rgba(0,56,107,0.35);" data-it="Cosa dicono i nostri ospiti" data-en="What Our Guests Say">Cosa dicono i nostri ospiti</span>
+    <h2 style="font-family:'Playfair Display',serif;font-size:44px;color:#00386b;margin-top:12px;" data-it="Recensioni" data-en="Guest Reviews">Recensioni</h2>
+  </div>
+  <div class="reviews-track-wrap" style="overflow:hidden;position:relative;">
+    <div class="reviews-track" id="reviews-track" style="display:flex;gap:32px;width:max-content;animation:reviewsScroll 28s linear infinite;">
+      <!-- Review 1 -->
+      <div class="review-card" style="width:420px;flex-shrink:0;background:#fafaf8;border:1px solid rgba(0,56,107,0.07);border-radius:12px;padding:36px;border-top:3px solid #f0c040;">
+        <div style="color:#f0c040;font-size:20px;letter-spacing:3px;margin-bottom:20px;">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#00386b;line-height:1.65;margin-bottom:20px;">"Una casa che si sente nell'aria. La vista, la cura nei dettagli, l'atmosfera — torneremo sicuramente."</p>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.4);">Un nostro ospite · Costiera Amalfitana</span>
+      </div>
+      <!-- Review 2 -->
+      <div class="review-card" style="width:420px;flex-shrink:0;background:#fafaf8;border:1px solid rgba(0,56,107,0.07);border-radius:12px;padding:36px;border-top:3px solid #f0c040;">
+        <div style="color:#f0c040;font-size:20px;letter-spacing:3px;margin-bottom:20px;">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#00386b;line-height:1.65;margin-bottom:20px;">"Il silenzio di Pogerola, la brezza del mattino, la vista infinita. Un posto che ti cambia il ritmo."</p>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.4);">Famiglia da Milano · Agosto 2024</span>
+      </div>
+      <!-- Review 3 -->
+      <div class="review-card" style="width:420px;flex-shrink:0;background:#fafaf8;border:1px solid rgba(0,56,107,0.07);border-radius:12px;padding:36px;border-top:3px solid #f0c040;">
+        <div style="color:#f0c040;font-size:20px;letter-spacing:3px;margin-bottom:20px;">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#00386b;line-height:1.65;margin-bottom:20px;">"La cucina attrezzata, i quadri alle pareti, il giardino. Ogni angolo racconta qualcosa. Bellissimo."</p>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.4);">Coppia da Roma · Luglio 2024</span>
+      </div>
+      <!-- Review 4 -->
+      <div class="review-card" style="width:420px;flex-shrink:0;background:#fafaf8;border:1px solid rgba(0,56,107,0.07);border-radius:12px;padding:36px;border-top:3px solid #f0c040;">
+        <div style="color:#f0c040;font-size:20px;letter-spacing:3px;margin-bottom:20px;">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#00386b;line-height:1.65;margin-bottom:20px;">"Lontano dal caos ma vicino a tutto. La scalinata verso Amalfi è un'esperienza da fare almeno una volta."</p>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.4);">Gruppo di amici · Settembre 2024</span>
+      </div>
+      <!-- Review 5 -->
+      <div class="review-card" style="width:420px;flex-shrink:0;background:#fafaf8;border:1px solid rgba(0,56,107,0.07);border-radius:12px;padding:36px;border-top:3px solid #f0c040;">
+        <div style="color:#f0c040;font-size:20px;letter-spacing:3px;margin-bottom:20px;">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#00386b;line-height:1.65;margin-bottom:20px;">"La brezza, i profumi, la vista al tramonto. Ci siamo sentiti ospiti, non turisti. Grazie di cuore."</p>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.4);">Famiglia tedesca · Giugno 2024</span>
+      </div>
+      <!-- Duplicate for loop -->
+      <div class="review-card" style="width:420px;flex-shrink:0;background:#fafaf8;border:1px solid rgba(0,56,107,0.07);border-radius:12px;padding:36px;border-top:3px solid #f0c040;">
+        <div style="color:#f0c040;font-size:20px;letter-spacing:3px;margin-bottom:20px;">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#00386b;line-height:1.65;margin-bottom:20px;">"Una casa che si sente nell'aria. La vista, la cura nei dettagli, l'atmosfera — torneremo sicuramente."</p>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.4);">Un nostro ospite · Costiera Amalfitana</span>
+      </div>
+      <div class="review-card" style="width:420px;flex-shrink:0;background:#fafaf8;border:1px solid rgba(0,56,107,0.07);border-radius:12px;padding:36px;border-top:3px solid #f0c040;">
+        <div style="color:#f0c040;font-size:20px;letter-spacing:3px;margin-bottom:20px;">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#00386b;line-height:1.65;margin-bottom:20px;">"Il silenzio di Pogerola, la brezza del mattino, la vista infinita. Un posto che ti cambia il ritmo."</p>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.4);">Famiglia da Milano · Agosto 2024</span>
+      </div>
+      <div class="review-card" style="width:420px;flex-shrink:0;background:#fafaf8;border:1px solid rgba(0,56,107,0.07);border-radius:12px;padding:36px;border-top:3px solid #f0c040;">
+        <div style="color:#f0c040;font-size:20px;letter-spacing:3px;margin-bottom:20px;">★★★★★</div>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#00386b;line-height:1.65;margin-bottom:20px;">"La cucina attrezzata, i quadri alle pareti, il giardino. Ogni angolo racconta qualcosa. Bellissimo."</p>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,56,107,0.4);">Coppia da Roma · Luglio 2024</span>
+      </div>
+    </div>
+  </div>
+  <style>
+    @keyframes reviewsScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .reviews-track:hover { animation-play-state: paused; }
+  </style>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <span class="cta-eyebrow reveal up" data-it="Pogerola, Amalfi" data-en="Pogerola, Amalfi">Pogerola, Amalfi</span>
+  <h2 class="cta-title reveal up d1" data-it="Sentiti a casa… ma con vista Costiera" data-en="Feel at home — with a view of the Amalfi Coast">Sentiti a casa… ma con vista Costiera</h2>
+  <p class="cta-sub reveal up d2" data-it="Soggiorna da Fiore D'Amalfi e vivi un'esperienza indimenticabile tra mare, luce e relax." data-en="Stay at Fiore D'Amalfi for an unforgettable experience of sea, light and relaxation.">Soggiorna da Fiore D'Amalfi e vivi un'esperienza indimenticabile tra mare, luce e relax.</p>
+  <div class="cta-btns reveal up d3">
+    <a class="cta-btn-primary" href="prenota.html" style="text-decoration:none;display:inline-block;" data-it="Prenota Ora" data-en="Book Now">Prenota Ora</a>
+    <a class="cta-btn-secondary" href="https://wa.me/393922116141?text=Ciao!%20Vorrei%20informazioni%20su%20Fiore%20D%27Amalfi." target="_blank" rel="noopener">
+      <svg fill="currentColor" height="18" width="18" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span data-it="Scrivici su WhatsApp" data-en="Message us on WhatsApp">Scrivici su WhatsApp</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html">Fiore D'Amalfi</a>
+    <ul class="footer-links">
+      <li><a href="#" data-it="Privacy Policy" data-en="Privacy Policy">Privacy Policy</a></li>
+      <li><a href="prenota.html" data-it="Prenota" data-en="Book">Prenota</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#" data-it="Contatti" data-en="Contact Us">Contatti</a></li>
+    </ul>
+    <span class="footer-copy" data-it="© 2025 Fiore D'Amalfi · Pogerola, Amalfi" data-en="© 2025 Fiore D'Amalfi · Pogerola, Amalfi">© 2025 Fiore D'Amalfi · Pogerola, Amalfi</span>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a class="wa-btn" href="https://wa.me/393922116141?text=Ciao!%20Vorrei%20informazioni%20su%20Fiore%20D%27Amalfi." target="_blank" rel="noopener">
+  <svg fill="white" height="28" width="28" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="wa-tooltip" data-it="Scrivici!" data-en="Write to us!">Scrivici!</span>
+</a>
+
+<script>
+// ── PRELOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hide');
+  }, 2600);
+});
+
+// ── SCROLL PROGRESS
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('progress');
+  const h = document.body.scrollHeight - window.innerHeight;
+  el.style.width = (window.scrollY / h * 100) + '%';
+});
+
+// ── NAVBAR
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── PARALLAX HERO
+window.addEventListener('scroll', () => {
+  const img = document.getElementById('hero-img');
+  if (img) img.style.transform = 'translateY(' + (window.scrollY * 0.2) + 'px)';
+});
+
+// ── REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── COUNTERS with easeOutCubic
+function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+function animCount(el, target, duration) {
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = easeOutCubic(progress);
+    el.textContent = Math.round(eased * target);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function animLove(el) {
+  const duration = 1800;
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const n = Math.round(easeOutCubic(progress) * 9999);
+    el.textContent = n;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.style.transition = 'opacity 0.5s';
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.textContent = '∞';
+        el.style.fontSize = '72px';
+        el.style.opacity = '1';
+      }, 500);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+const statsObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    animCount(document.getElementById('cnt-apt'), 1, 1000);
+    animCount(document.getElementById('cnt-guests'), 3, 1200);
+    animLove(document.getElementById('cnt-love'));
+    statsObs.disconnect();
+  }
+}, { threshold: 0.5 });
+const statsEl = document.getElementById('stats');
+if (statsEl) statsObs.observe(statsEl);
+
+// ── FULL TRANSLATION SYSTEM ──
+const translations = {
+  it: {
+    // GENERAL
+    'prenota-btn': 'Prenota',
+    'prenota-now': 'Prenota Ora',
+    // INDEX
+    'idx-eyebrow': 'Pogerola · Comune di Amalfi',
+    'idx-subtitle': 'Un luogo dove il tempo rallenta, e l\u2019amore resta.',
+    'idx-arrivo': 'Arrivo',
+    'idx-partenza': 'Partenza',
+    'idx-ospiti-label': 'Ospiti',
+    'idx-verifica': 'Verifica Disponibilit\u00e0',
+    'idx-servizi-eyebrow': 'Cosa offriamo',
+    'idx-servizi-title': 'I Nostri Servizi',
+    'idx-storia-eyebrow': 'La nostra storia',
+    'idx-storia-title': 'Una casa nata dall\u2019amore',
+    'idx-storia-btn': 'Scopri la nostra storia \u2192',
+    'idx-apt-eyebrow': 'Scegli il tuo rifugio',
+    'idx-apt-title': 'I Nostri Appartamenti',
+    'idx-rec-eyebrow': 'Cosa dicono i nostri ospiti',
+    'idx-rec-title': 'Recensioni',
+    'idx-cta-eyebrow': 'Pogerola, Amalfi',
+    'idx-cta-title': 'Sentiti a casa\u2026 ma con vista Costiera',
+    'idx-cta-sub': 'Soggiorna da Fiore D\u2019Amalfi e vivi un\u2019esperienza indimenticabile tra mare, luce e relax.',
+    // APPARTAMENTI
+    'apt-kicker': 'Pogerola · Amalfi',
+    'apt-hero-title': 'A P P A R T A M E N T I',
+    'apt-hero-sub': 'Due rifugi, una storia di famiglia.',
+    'apt-intro': 'Scegli il tuo rifugio sulla Costiera Amalfitana, tra luce, profumi e il blu del mare.',
+    'apt-stat1-l': 'Appartamenti',
+    'apt-stat2-l': 'Max ospiti',
+    'apt-stat3-l': 'Ricordi',
+    'apt-section-eyebrow': 'I nostri spazi',
+    'apt-section-title': 'Scegli il tuo rifugio',
+    'rosa-tag': 'Piano superiore',
+    'rosa-name': '🌸 Rosa',
+    'rosa-subtitle': 'Intimità, luce e quiete sul mare',
+    'rosa-capacity': '2–3 Ospiti · Piano superiore',
+    'rosa-desc': 'Rosa è uno spazio raccolto, pensato per chi cerca calma, luce e bellezza essenziale.',
+    'rosa-btn': 'Prenota Rosa',
+    'zagara-tag': 'Piano inferiore',
+    'zagara-name': '🍊 Zagara',
+    'zagara-subtitle': 'Spazio, luce e momenti da condividere',
+    'zagara-capacity': 'Fino a 6 Ospiti · Piano inferiore',
+    'zagara-desc': 'Zagara nasce per accogliere più di un viaggio. È uno spazio pensato per stare insieme.',
+    'zagara-btn': 'Prenota Zagara',
+    'cta-title-apt': 'Sentiti a casa\u2026 ma con vista Costiera',
+    'cta-sub-apt': 'Soggiorna da Fiore D\u2019Amalfi e vivi un\u2019esperienza indimenticabile tra mare, luce e relax.',
+    // FAQ
+    'faq-kicker': 'Tutto quello che devi sapere',
+    'faq-title': 'Domande Frequenti',
+    // ESPLORA
+    'esp-kicker': 'Benvenuti a Pogerola',
+    'esp-title1': 'Dove Amalfi',
+    'esp-title2': 'tocca il Cielo',
+    'esp-sub': 'Sei in Via Sopramare. Davanti a te solo il blu, dietro il profumo dei castagneti.',
+    // PRENOTA
+    'pre-kicker': 'Prenotazione diretta · Zero commissioni',
+    'pre-title': 'Prenota il tuo soggiorno',
+    'pre-form-title': 'I tuoi dati',
+    'pre-form-sub': 'Compilalo — ti risponderemo entro 24 ore. Per confermare la prenotazione è richiesto un acconto del 30%, da versare tramite bonifico bancario o PayPal. Il saldo restante verrà effettuato all\u2019arrivo.',
+    // STORIA
+    'storia-kicker': 'Pogerola · Amalfi',
+    'storia-title': 'Una storia che si sente'
+  },
+  en: {
+    // GENERAL
+    'prenota-btn': 'Book Now',
+    'prenota-now': 'Book Now',
+    // INDEX
+    'idx-eyebrow': 'Pogerola · Municipality of Amalfi',
+    'idx-subtitle': 'A place where time slows down, and love remains.',
+    'idx-arrivo': 'Check In',
+    'idx-partenza': 'Check Out',
+    'idx-ospiti-label': 'Guests',
+    'idx-verifica': 'Check Availability',
+    'idx-servizi-eyebrow': 'What we offer',
+    'idx-servizi-title': 'Our Services',
+    'idx-storia-eyebrow': 'Our story',
+    'idx-storia-title': 'A house born from love',
+    'idx-storia-btn': 'Discover our story \u2192',
+    'idx-apt-eyebrow': 'Choose your retreat',
+    'idx-apt-title': 'Our Apartments',
+    'idx-rec-eyebrow': 'What our guests say',
+    'idx-rec-title': 'Reviews',
+    'idx-cta-eyebrow': 'Pogerola, Amalfi',
+    'idx-cta-title': 'Feel at home\u2026 with a Coast view',
+    'idx-cta-sub': 'Stay at Fiore D\u2019Amalfi and live an unforgettable experience between sea, light and relaxation.',
+    // APPARTAMENTI
+    'apt-kicker': 'Pogerola · Amalfi',
+    'apt-hero-title': 'A P A R T M E N T S',
+    'apt-hero-sub': 'Two retreats, one family story.',
+    'apt-intro': 'Choose your refuge on the Amalfi Coast, between light, fragrances and the blue of the sea.',
+    'apt-stat1-l': 'Apartments',
+    'apt-stat2-l': 'Max guests',
+    'apt-stat3-l': 'Memories',
+    'apt-section-eyebrow': 'Our spaces',
+    'apt-section-title': 'Choose your retreat',
+    'rosa-tag': 'Upper floor',
+    'rosa-name': '🌸 Rosa',
+    'rosa-subtitle': 'Intimacy, light and quiet by the sea',
+    'rosa-capacity': '2–3 Guests · Upper floor',
+    'rosa-desc': 'Rosa is an intimate space, designed for those seeking calm, light and essential beauty.',
+    'rosa-btn': 'Book Rosa',
+    'zagara-tag': 'Lower floor',
+    'zagara-name': '🍊 Zagara',
+    'zagara-subtitle': 'Space, light and moments to share',
+    'zagara-capacity': 'Up to 6 Guests · Lower floor',
+    'zagara-desc': 'Zagara was born to welcome more than one journey. A space designed to be together.',
+    'zagara-btn': 'Book Zagara',
+    'cta-title-apt': 'Feel at home\u2026 with a Coast view',
+    'cta-sub-apt': 'Stay at Fiore D\u2019Amalfi and live an unforgettable experience between sea, light and relaxation.',
+    // FAQ
+    'faq-kicker': 'Everything you need to know',
+    'faq-title': 'Frequently Asked Questions',
+    // ESPLORA
+    'esp-kicker': 'Welcome to Pogerola',
+    'esp-title1': 'Where Amalfi',
+    'esp-title2': 'touches the Sky',
+    'esp-sub': 'You are on Via Sopramare. In front of you only the blue, behind you the scent of chestnut trees.',
+    // PRENOTA
+    'pre-kicker': 'Direct booking · Zero commissions',
+    'pre-title': 'Book your stay',
+    'pre-form-title': 'Your details',
+    'pre-form-sub': 'Fill it in — we will reply within 24 hours. A 30% deposit is required to confirm the booking, payable by bank transfer or PayPal. The remaining balance is due upon arrival.',
+    // STORIA
+    'storia-kicker': 'Pogerola · Amalfi',
+    'storia-title': 'A story you can feel'
+  }
+};
+
+let currentLang = 'it';
+
+
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  document.querySelectorAll('[data-it]').forEach(function(el) {
+    if (el.tagName === 'INPUT' || el.tagName === 'SELECT') return;
+    var val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-it');
+    if (val) el.textContent = val;
+  });
+  document.documentElement.lang = lang;
+}
+
+</script>
+</body>
+</html>

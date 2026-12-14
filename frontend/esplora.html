@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1200"/>
+<title>Esplora | Fiore D'Amalfi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 24;font-family:'Material Symbols Outlined';font-style:normal;display:inline-block;vertical-align:middle;}
+html{background:#001c3a;min-width:1200px;}
+body{background:#fafaf8;color:#1a1c1b;font-family:"Montserrat",sans-serif;-webkit-font-smoothing:antialiased;width:1200px;margin:0 auto;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:"Playfair Display",serif;}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:#001c3a;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease,visibility 0.8s ease;}
+#preloader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+#pre-logo{width:170px;height:170px;object-fit:contain;filter:invert(87%) sepia(31%) saturate(1069%) hue-rotate(2deg) brightness(105%) contrast(94%);opacity:0;animation:fadeUp 0.8s ease 0.3s forwards;}
+.pre-title{font-family:"Playfair Display",serif;font-size:26px;color:white;letter-spacing:4px;margin-top:24px;opacity:0;animation:fadeUp 0.7s ease 1.1s forwards;}
+.pre-sub{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5em;text-transform:uppercase;color:#f0c040;margin-top:10px;opacity:0;animation:fadeUp 0.7s ease 1.5s forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* PROGRESS */
+#progress{position:fixed;top:0;left:0;height:2px;background:#f0c040;z-index:1000;width:0%;transition:width 0.1s;}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:center;padding:22px 0;transition:background 0.4s,padding 0.4s,box-shadow 0.4s;}
+#navbar.scrolled{background:rgba(255,255,255,0.97);padding:14px 0;box-shadow:0 2px 24px rgba(0,0,0,0.08);}
+.nav-inner{width:1200px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-img{width:56px;height:56px;object-fit:contain;filter:invert(87%) sepia(31%) saturate(1069%) hue-rotate(2deg) brightness(105%) contrast(94%);transition:filter 0.5s;}
+#navbar.scrolled .nav-logo-img{filter:invert(14%) sepia(72%) saturate(1200%) hue-rotate(196deg) brightness(50%) contrast(120%);}
+.nav-logo-text{font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:white;transition:color 0.4s;}
+#navbar.scrolled .nav-logo-text{color:#00386b;}
+.nav-right{display:flex;align-items:center;gap:32px;}
+.nav-links{display:flex;gap:28px;}
+.nav-link{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.22em;color:white;text-decoration:none;text-transform:uppercase;position:relative;padding-bottom:3px;transition:color 0.3s;}
+#navbar.scrolled .nav-link{color:#00386b;}
+.nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#f0c040;transition:width 0.3s;}
+.nav-link:hover::after,.nav-link.active::after{width:100%;}
+.lang-wrap{display:flex;align-items:center;gap:6px;}
+.lang-btn{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.5);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;padding-bottom:2px;transition:color 0.3s,border-color 0.3s;}
+.lang-btn.active{color:#f0c040;border-bottom-color:#f0c040;}
+#navbar.scrolled .lang-btn{color:rgba(0,56,107,0.4);}
+#navbar.scrolled .lang-btn.active{color:#f0c040;}
+.lang-sep{color:rgba(255,255,255,0.2);font-size:11px;}
+.nav-btn{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.28);cursor:pointer;padding:10px 24px;border-radius:5px;transition:all 0.3s;}
+#navbar.scrolled .nav-btn{background:#f0c040;color:#001c3a;border-color:#f0c040;}
+
+/* ── HERO (Dolomia style: full bleed, layered text reveal) ── */
+#hero{position:relative;margin-left:calc(-50vw + 600px);width:100vw;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+#hero-bg{position:absolute;inset:0;}
+#hero-img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;animation:heroZoom 12s ease forwards;}
+@keyframes heroZoom{from{transform:scale(1.1);}to{transform:scale(1);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,20,50,0.72) 0%,rgba(0,0,0,0.25) 60%,rgba(0,20,50,0.4) 100%);}
+/* Dolomia-style: diagonal color block accent */
+.hero-accent{position:absolute;bottom:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,#f0c040 0%,transparent 60%);}
+.hero-content{position:relative;z-index:2;padding:0 80px;max-width:1200px;width:100%;}
+.hero-kicker{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.7em;text-transform:uppercase;color:#f0c040;display:flex;align-items:center;gap:16px;margin-bottom:28px;opacity:0;animation:slideRight 0.8s ease 0.5s forwards;}
+.hero-kicker::before{content:'';width:48px;height:2px;background:#f0c040;display:block;}
+@keyframes slideRight{from{opacity:0;transform:translateX(-30px);}to{opacity:1;transform:translateX(0);}}
+.hero-title{font-family:"Playfair Display",serif;font-size:80px;font-weight:700;color:white;line-height:1.05;letter-spacing:-2px;margin-bottom:28px;overflow:hidden;}
+.hero-title .line{display:block;opacity:0;transform:translateY(100%);}
+.hero-title .line:nth-child(1){animation:lineUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.7s forwards;}
+.hero-title .line:nth-child(2){animation:lineUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.9s forwards;}
+@keyframes lineUp{to{opacity:1;transform:translateY(0);}}
+.hero-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:rgba(255,255,255,0.82);line-height:1.65;max-width:540px;opacity:0;animation:fadeUp 0.8s ease 1.3s forwards;}
+
+/* Scroll indicator (Dolomia style) */
+.scroll-indicator{position:absolute;bottom:40px;left:80px;z-index:10;display:flex;align-items:center;gap:16px;opacity:0;animation:fadeUp 0.8s ease 1.8s forwards;}
+.scroll-line-animated{width:60px;height:1px;background:rgba(255,255,255,0.3);position:relative;overflow:hidden;}
+.scroll-line-animated::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:#f0c040;animation:scrollSweep 2s ease 2s infinite;}
+@keyframes scrollSweep{to{left:100%;}}
+.scroll-text{font-family:"Montserrat",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:rgba(255,255,255,0.5);}
+
+/* ── INTRO BAND ── */
+.intro-band{width:1200px;background:#00386b;padding:40px 80px;display:flex;align-items:center;justify-content:space-between;}
+.intro-band-quote{font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:white;line-height:1.5;max-width:600px;}
+.intro-badge{background:rgba(240,192,64,0.15);border:1px solid rgba(240,192,64,0.3);padding:16px 28px;border-radius:4px;text-align:center;}
+.intro-badge-text{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#f0c040;display:block;}
+.intro-badge-sub{font-family:"Playfair Display",serif;font-size:18px;color:white;margin-top:4px;}
+
+/* ── SECTION COMMONS ── */
+.full-section{position:relative;margin-left:calc(-50vw + 600px);width:100vw;}
+.section-wrap{width:1200px;margin:0 auto;padding:0 56px;}
+.sec-eyebrow{font-family:"Montserrat",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.5em;text-transform:uppercase;color:rgba(0,56,107,0.35);display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.sec-eyebrow::before{content:'';width:32px;height:2px;background:#f0c040;display:block;}
+.sec-title{font-family:"Playfair Display",serif;font-size:52px;color:#00386b;line-height:1.1;margin-bottom:12px;}
+.sec-subtitle{font-family:"Playfair Display",serif;font-style:italic;font-size:18px;color:rgba(0,56,107,0.5);}
+
+/* ── HERO SECTION: BENVENUTI ── */
+#benvenuti{background:white;padding:96px 0;}
+.benv-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.benv-text .sec-title{font-size:56px;margin-bottom:24px;}
+.benv-desc{font-family:"Montserrat",sans-serif;font-size:15px;line-height:1.9;color:rgba(0,56,107,0.62);border-left:2px solid #f0c040;padding-left:20px;}
+.benv-img{position:relative;height:480px;border-radius:8px;overflow:hidden;}
+.benv-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease;}
+.benv-img:hover img{transform:scale(1.04);}
+.benv-stat-strip{display:flex;gap:0;margin-top:40px;border-top:1px solid rgba(0,56,107,0.08);padding-top:32px;}
+.benv-stat{flex:1;text-align:center;padding:0 16px;border-right:1px solid rgba(0,56,107,0.08);}
+.benv-stat:last-child{border-right:none;}
+.benv-stat-num{font-family:"Playfair Display",serif;font-size:36px;color:#f0c040;display:block;}
+.benv-stat-label{font-family:"Montserrat",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(0,56,107,0.4);margin-top:4px;display:block;}
+
+/* ── SPOSTARSI (transport) ── */
+#spostarsi{background:#fafaf8;padding:96px 0;}
+.transport-timeline{position:relative;margin-top:56px;}
+.transport-timeline::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:2px;background:rgba(0,56,107,0.1);}
+.transport-item{display:flex;gap:40px;margin-bottom:48px;position:relative;}
+.transport-item:last-child{margin-bottom:0;}
+.transport-dot{width:56px;height:56px;border-radius:50%;background:white;border:2px solid rgba(0,56,107,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;transition:border-color 0.3s,background 0.3s;}
+.transport-dot .material-symbols-outlined{font-size:22px;color:#f0c040;}
+.transport-item:hover .transport-dot{background:#f0c040;border-color:#f0c040;}
+.transport-item:hover .transport-dot .material-symbols-outlined{color:#001c3a;}
+.transport-body{flex:1;background:white;border:1px solid rgba(0,56,107,0.07);border-radius:8px;padding:28px 32px;transition:box-shadow 0.3s;}
+.transport-item:hover .transport-body{box-shadow:0 12px 40px rgba(0,28,58,0.09);}
+.transport-title{font-family:"Playfair Display",serif;font-size:22px;color:#00386b;margin-bottom:8px;}
+.transport-desc{font-family:"Montserrat",sans-serif;font-size:14px;line-height:1.8;color:rgba(0,56,107,0.62);margin-bottom:16px;}
+.transport-details{display:flex;flex-wrap:wrap;gap:12px;}
+.transport-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(240,192,64,0.1);color:#00386b;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:600;padding:6px 14px;border-radius:99px;}
+.transport-chip .material-symbols-outlined{font-size:14px;color:#f0c040;}
+.tip-box{background:rgba(0,56,107,0.04);border-left:3px solid #f0c040;padding:14px 18px;border-radius:0 6px 6px 0;margin-top:14px;}
+.tip-box p{font-family:"Montserrat",sans-serif;font-size:12px;font-style:italic;color:rgba(0,56,107,0.6);}
+.tip-box strong{color:#00386b;font-style:normal;}
+
+/* ── SENTIERO (trail) full bleed ── */
+#sentiero{padding:96px 0;background:#001c3a;}
+#sentiero .sec-eyebrow{color:rgba(255,255,255,0.35);}
+#sentiero .sec-eyebrow::before{background:#f0c040;}
+#sentiero .sec-title{color:white;}
+#sentiero .sec-subtitle{color:rgba(255,255,255,0.5);}
+.trail-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:56px;}
+.trail-img{position:relative;height:560px;border-radius:8px;overflow:hidden;}
+.trail-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s;}
+.trail-img:hover img{transform:scale(1.04);}
+.trail-img-label{position:absolute;bottom:24px;left:24px;}
+.trail-img-badge{background:rgba(240,192,64,0.9);color:#001c3a;font-family:"Montserrat",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;padding:7px 16px;border-radius:2px;}
+.trail-steps{display:flex;flex-direction:column;gap:24px;}
+.trail-step{display:flex;gap:20px;align-items:flex-start;padding:24px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:6px;transition:background 0.3s;}
+.trail-step:hover{background:rgba(255,255,255,0.09);}
+.trail-step-num{font-family:"Playfair Display",serif;font-size:32px;color:#f0c040;line-height:1;flex-shrink:0;width:40px;}
+.trail-step-body h4{font-family:"Playfair Display",serif;font-size:18px;color:white;margin-bottom:6px;}
+.trail-step-body p{font-family:"Montserrat",sans-serif;font-size:13px;line-height:1.75;color:rgba(255,255,255,0.58);}
+.trail-cta{margin-top:32px;display:inline-flex;align-items:center;gap:10px;font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#f0c040;text-decoration:none;border-bottom:1px solid rgba(240,192,64,0.3);padding-bottom:3px;transition:border-color 0.3s;}
+.trail-cta:hover{border-color:#f0c040;}
+
+/* ── LUOGHI (places) ── */
+#luoghi{background:white;padding:96px 0;}
+.luoghi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;}
+.luogo-card{position:relative;cursor:pointer;}
+.luogo-card:nth-child(2){margin-top:40px;}
+.luogo-img{height:480px;overflow:hidden;border-radius:8px;}
+.luogo-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease;}
+.luogo-card:hover .luogo-img img{transform:scale(1.07);}
+.luogo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);border-radius:8px;}
+.luogo-text{position:absolute;bottom:28px;left:28px;right:28px;}
+.luogo-name{font-family:"Playfair Display",serif;font-size:28px;color:white;margin-bottom:6px;}
+.luogo-dist{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#f0c040;}
+
+/* ── MANGIARE ── */
+#mangiare{background:#f4f4f2;padding:96px 0;}
+.ristoranti-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.rist-card{background:white;border-radius:8px;padding:32px;border:1px solid rgba(0,56,107,0.07);transition:box-shadow 0.3s,transform 0.3s;}
+.rist-card:hover{box-shadow:0 16px 48px rgba(0,28,58,0.1);transform:translateY(-4px);}
+.rist-icon{width:48px;height:48px;background:rgba(240,192,64,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.rist-icon .material-symbols-outlined{font-size:22px;color:#f0c040;}
+.rist-name{font-family:"Playfair Display",serif;font-size:22px;color:#00386b;margin-bottom:8px;}
+.rist-type{font-family:"Montserrat",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:#f0c040;margin-bottom:14px;display:block;}
+.rist-desc{font-family:"Montserrat",sans-serif;font-size:13px;line-height:1.75;color:rgba(0,56,107,0.6);}
+
+/* ── PERCHÉ NOI ── */
+#perche{background:#001c3a;padding:96px 0;}
+#perche .sec-eyebrow{color:rgba(255,255,255,0.3);}
+#perche .sec-eyebrow::before{background:#f0c040;}
+#perche .sec-title{color:white;}
+.perche-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;}
+.perche-card{padding:36px;border:1px solid rgba(255,255,255,0.08);border-radius:8px;transition:background 0.3s,border-color 0.3s;}
+.perche-card:hover{background:rgba(255,255,255,0.05);border-color:rgba(240,192,64,0.3);}
+.perche-num{font-family:"Playfair Display",serif;font-size:52px;color:rgba(240,192,64,0.2);line-height:1;margin-bottom:20px;font-weight:700;}
+.perche-title{font-family:"Playfair Display",serif;font-size:22px;color:white;margin-bottom:12px;}
+.perche-desc{font-family:"Montserrat",sans-serif;font-size:13px;line-height:1.8;color:rgba(255,255,255,0.55);}
+
+/* ── CTA ── */
+#cta{position:relative;margin-left:calc(-50vw + 600px);width:100vw;overflow:hidden;}
+#cta-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.35);}
+.cta-content{position:relative;z-index:2;padding:96px 0;text-align:center;}
+.cta-inner{max-width:600px;margin:0 auto;padding:0 40px;}
+.cta-kicker{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.5em;text-transform:uppercase;color:#f0c040;display:block;margin-bottom:20px;}
+.cta-title{font-family:"Playfair Display",serif;font-size:52px;color:white;line-height:1.15;margin-bottom:16px;}
+.cta-sub{font-family:"Montserrat",sans-serif;font-size:14px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:44px;}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:14px;}
+.btn-gold{background:#f0c040;color:#001c3a;border:none;cursor:pointer;padding:16px 48px;border-radius:4px;font-family:"Montserrat",sans-serif;font-size:10px;font-weight:900;letter-spacing:0.22em;text-transform:uppercase;transition:background 0.3s,transform 0.2s;}
+.btn-gold:hover{background:#fccb4a;transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:white;border:1px solid rgba(255,255,255,0.22);cursor:pointer;padding:16px 36px;border-radius:4px;font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:border-color 0.3s,color 0.3s;}
+.btn-ghost:hover{border-color:#f0c040;color:#f0c040;}
+
+/* FOOTER */
+#footer{position:relative;margin-left:calc(-50vw + 600px);width:100vw;background:#000d1f;padding:48px 0;}
+.footer-inner{width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 56px;}
+.footer-logo{font-family:"Playfair Display",serif;font-size:21px;font-weight:700;color:#f0c040;text-decoration:none;}
+.footer-links{display:flex;gap:28px;list-style:none;}
+.footer-links a{font-family:"Montserrat",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.28);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:#f0c040;}
+.footer-copy{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.15);}
+
+/* WHATSAPP */
+.wa-btn{position:fixed;bottom:30px;right:calc(50vw - 600px + 30px);width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:400;transition:transform 0.3s;animation:waPulse 2.5s infinite;}
+.wa-btn:hover{transform:scale(1.1);}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.4);}50%{box-shadow:0 0 0 12px rgba(37,211,102,0);}}
+
+/* REVEAL */
+.reveal{opacity:0;transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1);}
+.reveal.up{transform:translateY(40px);}
+.reveal.left{transform:translateX(-40px);}
+.reveal.right{transform:translateX(40px);}
+.reveal.visible{opacity:1;transform:translate(0,0);}
+.d1{transition-delay:0.12s;}.d2{transition-delay:0.24s;}.d3{transition-delay:0.36s;}.d4{transition-delay:0.48s;}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <img src="images/logo.png" id="pre-logo" alt="Logo"/>
+  <div class="pre-title">Fiore D'Amalfi</div>
+  <div class="pre-sub" data-it="Esplora" data-en="Explore">Esplora</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logo.png" class="nav-logo-img" alt="Logo"/>
+      <span class="nav-logo-text">Fiore D'Amalfi</span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html" data-it="Home" data-en="Home">Home</a>
+        <a class="nav-link" href="appartamenti.html" data-it="Appartamenti" data-en="Apartments">Appartamenti</a>
+        <a class="nav-link" href="storia.html" data-it="La nostra storia" data-en="Our story">La nostra storia</a>
+        <a class="nav-link active" href="esplora.html" data-it="Esplora" data-en="Explore">Esplora</a>
+        <a class="nav-link" href="faq.html" data-it="FAQ" data-en="FAQ">FAQ</a>
+      </div>
+      <div class="lang-wrap">
+        <button class="lang-btn active" onclick="setLang('it',this)">IT</button>
+        <span class="lang-sep">|</span>
+        <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+      </div>
+      <a class="nav-btn" href="prenota.html" style="text-decoration:none;display:inline-block;" data-it="Prenota" data-en="Book">Prenota</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div id="hero-bg">
+    <img id="hero-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgWwn6K9R1wd5TUvd-_DFQIJFgLRwWLPQHfPGcDi2EyITwYrU4i6vmU7kdeIxct60MYxRO0BSoiA8IjjSmEMCN6DEKo1c4-f_kcQLMH4hOcGNapZh7bLavpAh4qAm5FPNDtbrNKnx7K4cZQISbU6z-mbV57HVDvzcHXX6ODvMK6z2ly1lKFzVxL6s3bfYrwJubg2D5ZR7YvwYqCjYC6yOY41PQG_-Z0vewHWCP5e_mc8OXEhXzGv4s1YxFqXnbmwupC-GHKNIGJTQ" alt="Pogerola, Amalfi"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-accent"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker" data-it="Benvenuti a Pogerola" data-en="Welcome to Pogerola">Benvenuti a Pogerola</div>
+    <h1 class="hero-title">
+      <span class="line" data-it="Dove Amalfi" data-en="Where Amalfi">Dove Amalfi</span>
+      <span class="line" data-it="tocca il Cielo" data-en="Meets the Sky">tocca il Cielo</span>
+    </h1>
+    <p class="hero-sub" data-it="Sei in Via Sopramare. Davanti a te solo il blu, dietro il profumo dei castagneti. Dimentica il caos del centro: qui sei un ospite, non un turista." data-en="You're on Via Sopramare. In front of you, nothing but blue sea. Behind you, chestnut forests. Leave the tourist crowds behind — here, you're a guest.">Sei in Via Sopramare. Davanti a te solo il blu, dietro il profumo dei castagneti. Dimentica il caos del centro: qui sei un ospite, non un turista.</p>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line-animated"></div>
+    <span class="scroll-text" data-it="Scopri" data-en="Discover">Scopri</span>
+  </div>
+</section>
+
+<!-- INTRO BAND -->
+<div class="intro-band reveal up">
+  <p class="intro-band-quote">"Via Sopramare non è solo una strada. È la porta d'accesso a una delle riserve naturali più importanti d'Europa."</p>
+  <div class="intro-badge">
+    <span class="intro-badge-text">Quota</span>
+    <span class="intro-badge-sub">~350m sul mare</span>
+  </div>
+</div>
+
+<!-- ── SPOSTARSI ── -->
+<section id="spostarsi">
+  <div class="section-wrap">
+    <div class="sec-eyebrow reveal left" data-it="Muoversi in Costiera" data-en="Getting Around the Amalfi Coast">Muoversi in Costiera</div>
+    <h2 class="sec-title reveal up" data-it="La verità sui tempi" data-en="Travel Times — The Honest Guide">La verità sui tempi</h2>
+    <p class="sec-subtitle reveal up d1" data-it="Niente stime a caso. Ecco come fare davvero." data-en="No vague estimates. Here's how getting around actually works.">Niente stime a caso. Ecco come fare davvero.</p>
+    <div class="transport-timeline">
+
+      <div class="transport-item reveal up">
+        <div class="transport-dot"><span class="material-symbols-outlined">stairs</span></div>
+        <div class="transport-body">
+          <h3 class="transport-title" data-it="La Scalinata — Amalfi a piedi" data-en="The Ancient Stairway — Walking to Amalfi">La Scalinata — Amalfi a piedi</h3>
+          <p class="transport-desc">Dalla piazza di Pogerola parte l'antica scalinata che scende verso Amalfi attraverso orti e limonaie. Bellissima, silenziosa, autentica. Circa 800 gradini di paesaggio.</p>
+          <div class="transport-details">
+            <span class="transport-chip"><span class="material-symbols-outlined">arrow_downward</span> 20–25 min in discesa</span>
+            <span class="transport-chip"><span class="material-symbols-outlined">arrow_upward</span> 40–50 min in salita</span>
+            <span class="transport-chip"><span class="material-symbols-outlined">luggage</span> Leggeri consigliato</span>
+          </div>
+          <div class="tip-box"><p><strong>Consiglio:</strong> La scalinata in discesa è un'esperienza. La risalita a piedi è solo per chi è molto allenato — considera il bus per tornare.</p></div>
+        </div>
+      </div>
+
+      <div class="transport-item reveal up d1">
+        <div class="transport-dot"><span class="material-symbols-outlined">directions_bus</span></div>
+        <div class="transport-body">
+          <h3 class="transport-title" data-it="Bus SITA — Amalfi in 20 minuti" data-en="SITA Bus — 20 Minutes to Amalfi Town">Bus SITA — Amalfi in 20 minuti</h3>
+          <p class="transport-desc">Il bus fa capolinea proprio in piazza a Pogerola. Linea 5121 (Amalfi–Pogerola), generalmente ogni ora. Il tragitto dura esattamente 20 minuti.</p>
+          <div class="transport-details">
+            <span class="transport-chip"><span class="material-symbols-outlined">schedule</span> 20 min</span>
+            <span class="transport-chip"><span class="material-symbols-outlined">euro</span> ~€1,30</span>
+            <span class="transport-chip"><span class="material-symbols-outlined">confirmation_number</span> App UnicoCampania</span>
+          </div>
+          <div class="tip-box"><p><strong>Real tip:</strong> In estate i bus sono affollati. Comprate i biglietti in anticipo al tabacchi o via app — a bordo spesso non si trovano o costano il doppio.</p></div>
+        </div>
+      </div>
+
+      <div class="transport-item reveal up d2">
+        <div class="transport-dot"><span class="material-symbols-outlined">directions_boat</span></div>
+        <div class="transport-body">
+          <h3 class="transport-title" data-it="Positano — Via mare (la scelta giusta)" data-en="Positano — By Boat (the Right Way to Do It)">Positano — Via mare (la scelta giusta)</h3>
+          <p class="transport-desc">Non esiste un bus diretto da Pogerola. Devi scendere ad Amalfi e cambiare. Ma c'è un'alternativa molto meglio: il traghetto.</p>
+          <div class="transport-details">
+            <span class="transport-chip"><span class="material-symbols-outlined">sailing</span> 25 min in traghetto</span>
+            <span class="transport-chip"><span class="material-symbols-outlined">directions_bus</span> +40 min in bus</span>
+          </div>
+          <div class="tip-box"><p><strong>Consiglio:</strong> Vedere la costiera dal mare è l'unica vera esperienza "da film". Il traghetto parte dal molo di Amalfi.</p></div>
+        </div>
+      </div>
+
+      <div class="transport-item reveal up d3">
+        <div class="transport-dot"><span class="material-symbols-outlined">landscape</span></div>
+        <div class="transport-body">
+          <h3 class="transport-title" data-it="Ravello — Sopra le nuvole" data-en="Ravello — Above the Clouds">Ravello — Sopra le nuvole</h3>
+          <p class="transport-desc">Da Amalfi, bus SITA o CitySightseeing. Circa 25–30 minuti di salita tra i terrazzi. Ravello è il balcone della costiera — villa Cimbrone e la Terrazza dell'Infinito ti aspettano.</p>
+          <div class="transport-details">
+            <span class="transport-chip"><span class="material-symbols-outlined">schedule</span> 25–30 min da Amalfi</span>
+            <span class="transport-chip"><span class="material-symbols-outlined">music_note</span> Festival musicale estivo</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SENTIERO ── -->
+<section id="sentiero">
+  <div class="section-wrap">
+    <div class="sec-eyebrow reveal left" data-it="Il tuo vero punto di forza" data-en="Your Greatest Advantage">Il tuo vero punto di forza</div>
+    <h2 class="sec-title reveal up">Via Sopramare:<br>la Valle delle Ferriere</h2>
+    <p class="sec-subtitle reveal up d1">Il sentiero inizia proprio qui, senza auto né bus.</p>
+    <div class="trail-grid">
+      <div class="trail-img reveal left">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7l9rPHbpq-b8SCy5Ft7cxguW4eGv1IoyO_1bR15wdEIilV3dd8qnm2HEH96j7P2FbRLWRqRt-5LycOsAL2hBVau9yAv-IXbgk9t3_jDVrvvRZv-s8Dg9WRt4PLUXk5hoM5ufuuA33ZP127g89jVClJwOc0QwelEvD5IdDEKl2_Uy9XUSWLrC1IliD1o1oIuKBZbV2bjQDMn-GlFvy3xPJ4L4MsSTgXinrcXJPD0qPu1zZllxfTw9Vw7ufPygG3PqyI1D2ET0MWIA" alt="Sentiero Valle delle Ferriere"/>
+        <div class="trail-img-label">
+          <div class="trail-img-badge">Partenza: Via Sopramare</div>
+        </div>
+      </div>
+      <div class="reveal right">
+        <div class="trail-steps">
+          <div class="trail-step">
+            <div class="trail-step-num">01</div>
+            <div class="trail-step-body">
+              <h4>Dentro la montagna</h4>
+              <p>Invece di scendere subito verso Amalfi, questo sentiero ti porta "dentro". In 15–20 minuti di cammino pianeggiante e panoramico, entri in un microclima tropicale.</p>
+            </div>
+          </div>
+          <div class="trail-step">
+            <div class="trail-step-num">02</div>
+            <div class="trail-step-body">
+              <h4>La Riserva Integrale</h4>
+              <p>Camminerai tra felci preistoriche (Woodwardia radicans) e cascate che rinfrescano l'aria anche ad agosto. Una delle riserve naturali più importanti d'Europa.</p>
+            </div>
+          </div>
+          <div class="trail-step">
+            <div class="trail-step-num">03</div>
+            <div class="trail-step-body">
+              <h4>L'anello completo</h4>
+              <p>Parti da Via Sopramare → raggiungi le cascate → scendi verso Amalfi attraversando i ruderi delle antiche cartiere medievali. Circa 2 ore e mezza di pura natura.</p>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LUOGHI ── -->
+<section id="luoghi">
+  <div class="section-wrap">
+    <div class="sec-eyebrow reveal left" data-it="Le perle della costiera" data-en="Pearls of the Amalfi Coast">Le perle della costiera</div>
+    <h2 class="sec-title reveal up" data-it="Da esplorare" data-en="Places to Explore">Da esplorare</h2>
+    <p class="sec-subtitle reveal up d1" style="margin-bottom:48px;" data-it="Le destinazioni più belle a pochi minuti da Pogerola." data-en="The most beautiful towns on the coast, all just minutes away.">Le destinazioni più belle a pochi minuti da Pogerola.</p>
+  </div>
+  <div style="overflow:hidden;padding:8px 0;position:relative;margin-left:calc(-50vw + 600px);width:100vw;">
+    <div id="cities-track" style="display:flex;gap:20px;padding:0 40px;width:max-content;animation:citiesScroll 40s linear infinite;">
+      <div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsYsi0c8abdFICqA7ymmFaicfzjhqUlAcHs0OHFgpXBaNrb3s0xkr4NcQwWFHk6CPiIu5rhwGf8gSePHV_akgSmcpDWw13lBV3_8DaBgVHmR5h-Thb8Vj_x-XkdGhdC9XV5LdlOKU9DpPHmRR9s9TDFzyTv0FJO2Sg2usKAI8yimpiV8kw2mD9frCrluglnAme1kzadDgpddV0QocVo_5cFWCR5VvUaPehp42pVqLu7iJvWjSf1ueyyh0Mo02_46YynlZtNHi3Hsc" alt="Amalfi" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Amalfi</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">20 min · Bus o scalinata</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtZN1QDQacZVok9GZc4v570nM0mm9dHul0RJ06asj1vYNZ7Mbco0Jmy1jM2-4hlYw715IUWK40SPxAOfTBdomom9Um7YjN53rmE3CHv0EoeZDcquSCV5B9YtHo08MYh_R80R_PofRwP3K3WHJQ2JurMj7YjkD1ER0EmJ3-b2a8UpWdBzjkeZ1MrcHwjZF4IO6hm2MrvVz4seJaQxmEYrHuhzINJt5QzqMG85IPWSxeTO3k_ZBwi_qT9rL2ArYsHeNUcvM4DlO8kQA" alt="Positano" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Positano</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">25 min · Traghetto</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvliKwYjz91skRKfU7f1FZo9z71kpuKP31FGh6uWL5nQfYD0V5txfmdrJze9xDG1RlJbaT2HWnbg4RamjNYG0UmilSJix24Rofb71c3iG660tnCuFavkmOAtm0v3WRjZeDOO3Q0C8oapa_pz9bRqjVfM_45bAtOBacKZZll6e1oqwoqjFyBt3GQrRclrvr-PBd0j8bSHyhjXvLYJt3ku-LPoQfuWwfjYMaLnFj5T-TfqF6FqEQ0rVoAWILG0KkV5Q97sj96tM_ZsU" alt="Ravello" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Ravello</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">45 min · Bus da Amalfi</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYMwjWJI-93plWoFr8aknZdXVtJPCFo3dgV6sZ9C94hKhMwy6JkW4irSBZNhNJRrzmImb9V796qKDBCo6E-lUykIoak-b8P62IU3ErggPQ2ZFRGQX-dAm2OU-HJ7EG2zU-kZVVt1gf4qJOwgOXuOcEZkuPnDoiHDS7clkit1h7lhvQo4sIokgS-Q8XHVEwwU1gV-HOqjYPl90x8fWPhQK4B5Vg1rsr_oDSJ-XJxiojn04LtuU3my-5kltnJ21trn_Se0ADyu2iP-c" alt="Cetara" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Cetara</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">30 min · Via mare</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7l9rPHbpq-b8SCy5Ft7cxguW4eGv1IoyO_1bR15wdEIilV3dd8qnm2HEH96j7P2FbRLWRqRt-5LycOsAL2hBVau9yAv-IXbgk9t3_jDVrvvRZv-s8Dg9WRt4PLUXk5hoM5ufuuA33ZP127g89jVClJwOc0QwelEvD5IdDEKl2_Uy9XUSWLrC1IliD1o1oIuKBZbV2bjQDMn-GlFvy3xPJ4L4MsSTgXinrcXJPD0qPu1zZllxfTw9Vw7ufPygG3PqyI1D2ET0MWIA" alt="Minori" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Minori</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">15 min · Traghetto</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuARowyCL0QRu5JR-M-95MB-KZtAvBhM_rQlSvD8-cuv-BPqy22O9GHdXa9_ryPcqNFQhElKNHT64BxpQIPKIMCbwN_a7_BzfOiOchRD5SqVPS9vPKkVfpUiIBgH_uaNkri1EddS4BR4QsrMlWcSwnlXvT1s5objVqYEAptESdpxjZtJsGRa_XApXhgFXGczulMszWX77OY24IabHp3GSrzgaczifO9bR7EObTX5A1w2bmuoH2SoTgU_6M80bvvzKuEZJaifLYLqoNM" alt="Maiori" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Maiori</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">20 min · Bus o barca</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtZN1QDQacZVok9GZc4v570nM0mm9dHul0RJ06asj1vYNZ7Mbco0Jmy1jM2-4hlYw715IUWK40SPxAOfTBdomom9Um7YjN53rmE3CHv0EoeZDcquSCV5B9YtHo08MYh_R80R_PofRwP3K3WHJQ2JurMj7YjkD1ER0EmJ3-b2a8UpWdBzjkeZ1MrcHwjZF4IO6hm2MrvVz4seJaQxmEYrHuhzINJt5QzqMG85IPWSxeTO3k_ZBwi_qT9rL2ArYsHeNUcvM4DlO8kQA" alt="Praiano" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Praiano</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">35 min · Via mare</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYMwjWJI-93plWoFr8aknZdXVtJPCFo3dgV6sZ9C94hKhMwy6JkW4irSBZNhNJRrzmImb9V796qKDBCo6E-lUykIoak-b8P62IU3ErggPQ2ZFRGQX-dAm2OU-HJ7EG2zU-kZVVt1gf4qJOwgOXuOcEZkuPnDoiHDS7clkit1h7lhvQo4sIokgS-Q8XHVEwwU1gV-HOqjYPl90x8fWPhQK4B5Vg1rsr_oDSJ-XJxiojn04LtuU3my-5kltnJ21trn_Se0ADyu2iP-c" alt="Vietri sul Mare" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Vietri sul Mare</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">40 min · Bus</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsYsi0c8abdFICqA7ymmFaicfzjhqUlAcHs0OHFgpXBaNrb3s0xkr4NcQwWFHk6CPiIu5rhwGf8gSePHV_akgSmcpDWw13lBV3_8DaBgVHmR5h-Thb8Vj_x-XkdGhdC9XV5LdlOKU9DpPHmRR9s9TDFzyTv0FJO2Sg2usKAI8yimpiV8kw2mD9frCrluglnAme1kzadDgpddV0QocVo_5cFWCR5VvUaPehp42pVqLu7iJvWjSf1ueyyh0Mo02_46YynlZtNHi3Hsc" alt="Amalfi" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Amalfi</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">20 min · Bus o scalinata</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtZN1QDQacZVok9GZc4v570nM0mm9dHul0RJ06asj1vYNZ7Mbco0Jmy1jM2-4hlYw715IUWK40SPxAOfTBdomom9Um7YjN53rmE3CHv0EoeZDcquSCV5B9YtHo08MYh_R80R_PofRwP3K3WHJQ2JurMj7YjkD1ER0EmJ3-b2a8UpWdBzjkeZ1MrcHwjZF4IO6hm2MrvVz4seJaQxmEYrHuhzINJt5QzqMG85IPWSxeTO3k_ZBwi_qT9rL2ArYsHeNUcvM4DlO8kQA" alt="Positano" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Positano</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">25 min · Traghetto</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvliKwYjz91skRKfU7f1FZo9z71kpuKP31FGh6uWL5nQfYD0V5txfmdrJze9xDG1RlJbaT2HWnbg4RamjNYG0UmilSJix24Rofb71c3iG660tnCuFavkmOAtm0v3WRjZeDOO3Q0C8oapa_pz9bRqjVfM_45bAtOBacKZZll6e1oqwoqjFyBt3GQrRclrvr-PBd0j8bSHyhjXvLYJt3ku-LPoQfuWwfjYMaLnFj5T-TfqF6FqEQ0rVoAWILG0KkV5Q97sj96tM_ZsU" alt="Ravello" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Ravello</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">45 min · Bus da Amalfi</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYMwjWJI-93plWoFr8aknZdXVtJPCFo3dgV6sZ9C94hKhMwy6JkW4irSBZNhNJRrzmImb9V796qKDBCo6E-lUykIoak-b8P62IU3ErggPQ2ZFRGQX-dAm2OU-HJ7EG2zU-kZVVt1gf4qJOwgOXuOcEZkuPnDoiHDS7clkit1h7lhvQo4sIokgS-Q8XHVEwwU1gV-HOqjYPl90x8fWPhQK4B5Vg1rsr_oDSJ-XJxiojn04LtuU3my-5kltnJ21trn_Se0ADyu2iP-c" alt="Cetara" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Cetara</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">30 min · Via mare</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7l9rPHbpq-b8SCy5Ft7cxguW4eGv1IoyO_1bR15wdEIilV3dd8qnm2HEH96j7P2FbRLWRqRt-5LycOsAL2hBVau9yAv-IXbgk9t3_jDVrvvRZv-s8Dg9WRt4PLUXk5hoM5ufuuA33ZP127g89jVClJwOc0QwelEvD5IdDEKl2_Uy9XUSWLrC1IliD1o1oIuKBZbV2bjQDMn-GlFvy3xPJ4L4MsSTgXinrcXJPD0qPu1zZllxfTw9Vw7ufPygG3PqyI1D2ET0MWIA" alt="Minori" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Minori</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">15 min · Traghetto</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuARowyCL0QRu5JR-M-95MB-KZtAvBhM_rQlSvD8-cuv-BPqy22O9GHdXa9_ryPcqNFQhElKNHT64BxpQIPKIMCbwN_a7_BzfOiOchRD5SqVPS9vPKkVfpUiIBgH_uaNkri1EddS4BR4QsrMlWcSwnlXvT1s5objVqYEAptESdpxjZtJsGRa_XApXhgFXGczulMszWX77OY24IabHp3GSrzgaczifO9bR7EObTX5A1w2bmuoH2SoTgU_6M80bvvzKuEZJaifLYLqoNM" alt="Maiori" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Maiori</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">20 min · Bus o barca</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtZN1QDQacZVok9GZc4v570nM0mm9dHul0RJ06asj1vYNZ7Mbco0Jmy1jM2-4hlYw715IUWK40SPxAOfTBdomom9Um7YjN53rmE3CHv0EoeZDcquSCV5B9YtHo08MYh_R80R_PofRwP3K3WHJQ2JurMj7YjkD1ER0EmJ3-b2a8UpWdBzjkeZ1MrcHwjZF4IO6hm2MrvVz4seJaQxmEYrHuhzINJt5QzqMG85IPWSxeTO3k_ZBwi_qT9rL2ArYsHeNUcvM4DlO8kQA" alt="Praiano" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Praiano</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">35 min · Via mare</div>
+      </div>
+    </div><div style="flex-shrink:0;width:320px;height:420px;border-radius:8px;overflow:hidden;position:relative;cursor:default;">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYMwjWJI-93plWoFr8aknZdXVtJPCFo3dgV6sZ9C94hKhMwy6JkW4irSBZNhNJRrzmImb9V796qKDBCo6E-lUykIoak-b8P62IU3ErggPQ2ZFRGQX-dAm2OU-HJ7EG2zU-kZVVt1gf4qJOwgOXuOcEZkuPnDoiHDS7clkit1h7lhvQo4sIokgS-Q8XHVEwwU1gV-HOqjYPl90x8fWPhQK4B5Vg1rsr_oDSJ-XJxiojn04LtuU3my-5kltnJ21trn_Se0ADyu2iP-c" alt="Vietri sul Mare" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,20,50,0.75) 0%,transparent 55%);"></div>
+      <div style="position:absolute;bottom:24px;left:24px;">
+        <div style="font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:4px;">Vietri sul Mare</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#f0c040;">40 min · Bus</div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <style>
+    @keyframes citiesScroll {0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+    #cities-track:hover {animation-play-state:paused;}
+  </style>
+</section>
+
+<!-- ── MANGIARE ── -->
+<section id="mangiare">
+  <div class="section-wrap">
+    <div class="sec-eyebrow reveal left" data-it="Mangiare a Pogerola" data-en="Where to Eat in Pogerola">Mangiare a Pogerola</div>
+    <h2 class="sec-title reveal up" data-it="Autenticità al 100%" data-en="Completely Authentic">Autenticità al 100%</h2>
+    <p class="sec-subtitle reveal up d1" data-it="A Pogerola si mangia meglio che giù al mare, e i locali lo sanno." data-en="The food in Pogerola is better than anything you'll find down by the waterfront — and the locals know it.">A Pogerola si mangia meglio che giù al mare, e i locali lo sanno.</p>
+    <div class="ristoranti-grid">
+      <div class="rist-card reveal up">
+        <div class="rist-icon"><span class="material-symbols-outlined">restaurant</span></div>
+        <h3 class="rist-name">Osteria Rispoli</h3>
+        <span class="rist-type">Cucina tradizionale</span>
+        <p class="rist-desc">Storica. Qui si viene per gli scialatielli fatti a mano e il coniglio alla cacciatora. Atmosfera di famiglia e prezzi onesti. Una di quelle osterie che si trovano solo fuori rotta.</p>
+      </div>
+      <div class="rist-card reveal up d1">
+        <div class="rist-icon"><span class="material-symbols-outlined">local_pizza</span></div>
+        <h3 class="rist-name">La Carcara (Da Bruno)</h3>
+        <span class="rist-type">Pizza e piatti tipici</span>
+        <p class="rist-desc">Famoso per la pizza cotta nel forno a legna. La vista dal terrazzo è la stessa che hanno i tuoi ospiti da Via Sopramare: infinita. Piatti tipici e ingredienti del territorio.</p>
+      </div>
+      <div class="rist-card reveal up d2">
+        <div class="rist-icon"><span class="material-symbols-outlined">sports_bar</span></div>
+        <h3 class="rist-name">Gerry's Pub</h3>
+        <span class="rist-type">Aperitivo · Gelato</span>
+        <p class="rist-desc">Non farti ingannare dal nome — è l'anima della piazza. Perfetto per un aperitivo post-trekking o un gelato artigianale guardando il viavai dei residenti veri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PERCHÉ NOI ── -->
+<section id="perche">
+  <div class="section-wrap">
+    <div class="sec-eyebrow reveal left" data-it="La promessa" data-en="Our Promise">La promessa</div>
+    <h2 class="sec-title reveal up" data-it="Perché scegliere Pogerola" data-en="Why Stay in Pogerola">Perché scegliere Pogerola</h2>
+    <div class="perche-grid">
+      <div class="perche-card reveal up">
+        <div class="perche-num">01</div>
+        <h3 class="perche-title" data-it="Aria fresca" data-en="Cool Mountain Breeze">Aria fresca</h3>
+        <p class="perche-desc" data-it="Quando giù ad Amalfi ci sono 35 gradi, a Pogerola tira sempre la brezza. Dormirai senza bisogno di aria condizionata h24." data-en="When Amalfi town hits 35°C, Pogerola always has a gentle breeze. You'll sleep beautifully — no constant air conditioning needed.">Quando giù ad Amalfi ci sono 35 gradi, a Pogerola tira sempre la brezza. Dormirai senza bisogno di aria condizionata h24.</p>
+      </div>
+      <div class="perche-card reveal up d1">
+        <div class="perche-num">02</div>
+        <h3 class="perche-title" data-it="Silenzio vero" data-en="True Peace and Quiet">Silenzio vero</h3>
+        <p class="perche-desc" data-it="Via Sopramare è una zona residenziale e tranquilla. Gli unici rumori sono le campane e qualche asino che ancora trasporta i limoni dai terrazzamenti." data-en="Via Sopramare is a quiet residential lane. The only sounds are church bells and the occasional donkey still carrying lemons down the terraces.">Via Sopramare è una zona residenziale e tranquilla. Gli unici rumori sono le campane e qualche asino che ancora trasporta i limoni dai terrazzamenti.</p>
+      </div>
+      <div class="perche-card reveal up d2">
+        <div class="perche-num">03</div>
+        <h3 class="perche-title" data-it="Vivere come un local" data-en="Live Like a Local">Vivere come un local</h3>
+        <p class="perche-desc" data-it="Fare la spesa nel piccolo alimentari in piazza, bere l'acqua freschissima dalle fontanelle comunali. Questa è la vera Costiera Amalfitana." data-en="Shop at the little piazza grocer, drink ice-cold water from the public fountain. This is the real Amalfi Coast.">Fare la spesa nel piccolo alimentari in piazza, bere l'acqua freschissima dalle fontanelle comunali. Questa è la vera Costiera Amalfitana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="cta">
+  <img id="cta-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARowyCL0QRu5JR-M-95MB-KZtAvBhM_rQlSvD8-cuv-BPqy22O9GHdXa9_ryPcqNFQhElKNHT64BxpQIPKIMCbwN_a7_BzfOiOchRD5SqVPS9vPKkVfpUiIBgH_uaNkri1EddS4BR4QsrMlWcSwnlXvT1s5objVqYEAptESdpxjZtJsGRa_XApXhgFXGczulMszWX77OY24IabHp3GSrzgaczifO9bR7EObTX5A1w2bmuoH2SoTgU_6M80bvvzKuEZJaifLYLqoNM" alt="Costiera Amalfitana"/>
+  <div class="cta-content">
+    <div class="cta-inner">
+      <span class="cta-kicker reveal up" data-it="Pogerola, Amalfi" data-en="Pogerola, Amalfi">Pogerola, Amalfi</span>
+      <h2 class="cta-title reveal up d1">Sentiti a casa…<br>ma con vista Costiera</h2>
+      <p class="cta-sub reveal up d2" data-it="Soggiorna da Fiore D'Amalfi e vivi un'esperienza indimenticabile tra mare, luce e relax." data-en="Stay at Fiore D'Amalfi for an unforgettable experience of sea, light and relaxation.">Soggiorna da Fiore D'Amalfi e vivi un'esperienza indimenticabile tra mare, luce e relax.</p>
+      <div class="cta-btns reveal up d3">
+        <button class="btn-gold" data-it="Prenota Ora" data-en="Book Now">Prenota Ora</button>
+        <a class="btn-ghost" href="https://wa.me/393922116141?text=Ciao!%20Vorrei%20informazioni%20su%20Fiore%20D%27Amalfi." target="_blank" rel="noopener">
+          <svg fill="currentColor" height="15" width="15" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Scrivici su WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html">Fiore D'Amalfi</a>
+    <ul class="footer-links">
+      <li><a href="#" data-it="Privacy Policy" data-en="Privacy Policy">Privacy Policy</a></li>
+      <li><a href="prenota.html" data-it="Prenota" data-en="Book">Prenota</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#" data-it="Contatti" data-en="Contact Us">Contatti</a></li>
+    </ul>
+    <span class="footer-copy" data-it="© 2025 Fiore D'Amalfi · Pogerola, Amalfi" data-en="© 2025 Fiore D'Amalfi · Pogerola, Amalfi">© 2025 Fiore D'Amalfi · Pogerola, Amalfi</span>
+  </div>
+</div>
+</div>
+
+<a class="wa-btn" href="https://wa.me/393922116141?text=Ciao!%20Vorrei%20informazioni%20su%20Fiore%20D%27Amalfi." target="_blank" rel="noopener">
+  <svg fill="white" height="26" width="26" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+
+<script>
+
+// Preloader
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    document.getElementById('preloader').classList.add('hide');
+  }, 2200);
+});
+
+// Progress bar + navbar scroll
+window.addEventListener('scroll', function() {
+  var scrolled = window.scrollY;
+  var total = document.body.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = (scrolled / total * 100) + '%';
+  document.getElementById('navbar').classList.toggle('scrolled', scrolled > 60);
+});
+
+// Reveal on scroll
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .trail-img, .full-bleed').forEach(function(el) {
+  revealObs.observe(el);
+});
+
+
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  document.querySelectorAll('[data-it]').forEach(function(el) {
+    if (el.tagName === 'INPUT' || el.tagName === 'SELECT') return;
+    var val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-it');
+    if (val) el.textContent = val;
+  });
+  document.documentElement.lang = lang;
+}
+
+</script>
+</body>
+</html>
