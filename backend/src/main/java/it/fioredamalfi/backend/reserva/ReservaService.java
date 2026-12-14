@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import it.fioredamalfi.backend.airbnb.BloqueoExternoRepository;
 import it.fioredamalfi.backend.apartamento.Apartamento;
 import it.fioredamalfi.backend.apartamento.ApartamentoRepository;
+import it.fioredamalfi.backend.apartamento.ApartamentosProperties;
 import it.fioredamalfi.backend.apartamento.Seleccion;
 import it.fioredamalfi.backend.error.ApiException;
 
@@ -21,12 +22,14 @@ public class ReservaService {
     private final ReservaRepository reservas;
     private final BloqueoExternoRepository bloqueos;
     private final ApartamentoRepository apartamentos;
+    private final ApartamentosProperties config;
 
     public ReservaService(ReservaRepository reservas, BloqueoExternoRepository bloqueos,
-                          ApartamentoRepository apartamentos) {
+                          ApartamentoRepository apartamentos, ApartamentosProperties config) {
         this.reservas = reservas;
         this.bloqueos = bloqueos;
         this.apartamentos = apartamentos;
+        this.config = config;
     }
 
     /**
@@ -47,6 +50,13 @@ public class ReservaService {
         List<Apartamento> elegidos = apartamentos.bloquearPorSlugs(slugs);
         if (elegidos.size() != slugs.size()) {
             throw ApiException.noEncontrado("No existe el apartamento '" + pedido.apartamento() + "'.");
+        }
+
+        // 2b. ¿Se pueden reservar ya? (p. ej. Zagara aún no ha abierto)
+        for (Apartamento a : elegidos) {
+            if (!config.esReservable(a.getSlug())) {
+                throw ApiException.solicitudInvalida(a.getNombre() + " todavía no se puede reservar.");
+            }
         }
 
         // 3. ¿Caben los huéspedes?

@@ -87,6 +87,9 @@ h1,h2,h3,h4{font-family:"Playfair Display",serif;}
 .apt-option-icon .material-symbols-outlined{font-size:20px;color:#f0c040;}
 .apt-option h3{font-family:"Playfair Display",serif;font-size:20px;color:#00386b;margin-bottom:6px;}
 .apt-option p{font-family:"Montserrat",sans-serif;font-size:12px;color:rgba(0,56,107,0.55);line-height:1.6;}
+.apt-option.apt-option-disabled{cursor:not-allowed;opacity:0.5;filter:grayscale(1);background:#f4f4f2;}
+.apt-option.apt-option-disabled:hover{border-color:rgba(0,56,107,0.1);}
+.apt-option.apt-option-disabled .apt-option-badge{background:#f0c040;color:#001c3a;}
 .apt-option-badge{display:inline-block;font-family:"Montserrat",sans-serif;font-size:9px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;background:rgba(0,56,107,0.06);color:rgba(0,56,107,0.5);padding:4px 10px;border-radius:99px;margin-top:10px;}
 
 /* CALENDAR */
@@ -292,7 +295,7 @@ textarea.form-input{resize:vertical;min-height:100px;}
     <h2 style="font-family:'Playfair Display',serif;font-size:36px;color:#00386b;margin-bottom:8px;" data-it="Quale appartamento?" data-en="Which apartment?">Quale appartamento?</h2>
     <p style="font-family:'Montserrat',sans-serif;font-size:13px;color:rgba(0,56,107,0.5);margin-bottom:28px;">Seleziona quello che fa per te — puoi sempre cambiarla nel messaggio.</p>
     <div class="apt-selector" id="apt-selector">
-      <div class="apt-option selected" onclick="selectApt(this,'Rosa')">
+      <div class="apt-option selected" data-apt="rosa" onclick="selectApt(this,'Rosa')">
         <input type="radio" name="apt" value="Rosa" checked/>
         <div class="apt-option-check"></div>
         <div class="apt-option-icon"><span class="material-symbols-outlined">bedroom_parent</span></div>
@@ -300,7 +303,7 @@ textarea.form-input{resize:vertical;min-height:100px;}
         <p>Piano inferiore · cucina, soggiorno, camera, bagno, balcone con vista mare.</p>
         <span class="apt-option-badge">2–3 ospiti</span>
       </div>
-      <div class="apt-option" onclick="selectApt(this,'Zagara')">
+      <div class="apt-option" data-apt="zagara" onclick="selectApt(this,'Zagara')">
         <input type="radio" name="apt" value="Zagara"/>
         <div class="apt-option-check"></div>
         <div class="apt-option-icon"><span class="material-symbols-outlined">villa</span></div>
@@ -308,7 +311,7 @@ textarea.form-input{resize:vertical;min-height:100px;}
         <p>Piano superiore · più camere, soggiorno ampio, cucina, balcone panoramico.</p>
         <span class="apt-option-badge">fino a 6 ospiti</span>
       </div>
-      <div class="apt-option" onclick="selectApt(this,'Entrambi')">
+      <div class="apt-option" data-apt="entrambi" onclick="selectApt(this,'Entrambi')">
         <input type="radio" name="apt" value="Entrambi"/>
         <div class="apt-option-check"></div>
         <div class="apt-option-icon"><span class="material-symbols-outlined">holiday_village</span></div>
@@ -506,6 +509,40 @@ function selectApt(el, name) {
   document.getElementById('f-apt').value = name;
   updateWaLink();
   loadAvailability(); // cada apartamento tiene sus propias fechas ocupadas
+}
+
+// ── APARTAMENTOS NO DISPONIBLES (p. ej. Zagara, que aún no ha abierto)
+// El back end dice cuáles aceptan reservas; los demás se muestran como "Prossimamente".
+async function applyReservable() {
+  let reservable;
+  try {
+    const res = await fetch(`${API_BASE}/api/apartamentos`);
+    if (!res.ok) return;
+    const list = await res.json();
+    reservable = new Set(list.filter(a => a.reservable).map(a => a.slug));
+  } catch (err) {
+    return; // sin conexión: no tocamos nada (el back end rechazaría igualmente)
+  }
+  const isOpen = slug => slug === 'entrambi'
+    ? reservable.has('rosa') && reservable.has('zagara')
+    : reservable.has(slug);
+
+  let selectedClosed = false;
+  document.querySelectorAll('.apt-option[data-apt]').forEach(opt => {
+    if (isOpen(opt.dataset.apt)) return;
+    if (opt.classList.contains('selected')) selectedClosed = true;
+    opt.classList.remove('selected');
+    opt.classList.add('apt-option-disabled');
+    opt.onclick = null;
+    opt.setAttribute('aria-disabled', 'true');
+    opt.querySelector('input[type="radio"]').disabled = true;
+    const badge = opt.querySelector('.apt-option-badge');
+    if (badge) badge.textContent = 'Prossimamente';
+  });
+  if (selectedClosed) {
+    const first = document.querySelector('.apt-option[data-apt]:not(.apt-option-disabled)');
+    if (first) first.click();
+  }
 }
 
 // ── CALENDAR
@@ -790,6 +827,7 @@ document.getElementById('booking-form').addEventListener('submit', async functio
 // Init
 initCal();
 updateWaLink();
+applyReservable();
 loadAvailability();
 
 
