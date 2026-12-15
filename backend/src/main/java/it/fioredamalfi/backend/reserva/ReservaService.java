@@ -3,6 +3,7 @@ package it.fioredamalfi.backend.reserva;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,13 +24,16 @@ public class ReservaService {
     private final BloqueoExternoRepository bloqueos;
     private final ApartamentoRepository apartamentos;
     private final ApartamentosProperties config;
+    private final ApplicationEventPublisher eventos;
 
     public ReservaService(ReservaRepository reservas, BloqueoExternoRepository bloqueos,
-                          ApartamentoRepository apartamentos, ApartamentosProperties config) {
+                          ApartamentoRepository apartamentos, ApartamentosProperties config,
+                          ApplicationEventPublisher eventos) {
         this.reservas = reservas;
         this.bloqueos = bloqueos;
         this.apartamentos = apartamentos;
         this.config = config;
+        this.eventos = eventos;
     }
 
     /**
@@ -88,9 +92,16 @@ public class ReservaService {
                 .toList();
 
         long noches = ChronoUnit.DAYS.between(pedido.checkIn(), pedido.checkOut());
-        return new ReservaCreadaResponse(
-                guardadas.stream().map(Reserva::getId).toList(),
-                elegidos.stream().map(Apartamento::getNombre).toList(),
+        List<Long> ids = guardadas.stream().map(Reserva::getId).toList();
+        List<String> nombres = elegidos.stream().map(Apartamento::getNombre).toList();
+
+        // 6. Avisar a quien le interese (los emails). Se envía de verdad solo si la transacción termina bien.
+        Reserva r = guardadas.get(0);
+        eventos.publishEvent(new ReservaCreadaEvent(ids, nombres, r.getCheckIn(), r.getCheckOut(), noches,
+                r.getHuespedes(), r.getNombre(), r.getApellido(), r.getEmail(), r.getTelefono(),
+                r.getPais(), r.getMensaje(), pedido.idiomaNormalizado()));
+
+        return new ReservaCreadaResponse(ids, nombres,
                 pedido.checkIn(), pedido.checkOut(), noches, EstadoReserva.PENDIENTE);
     }
 

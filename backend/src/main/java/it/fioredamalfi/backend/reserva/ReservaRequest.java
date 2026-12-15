@@ -18,6 +18,7 @@ import jakarta.validation.constraints.Size;
  * (gracias a @Valid en el controlador). Si algo falla, responde 400 con la lista de errores.
  *
  * apartamento: "rosa", "zagara" o "entrambi" (los dos juntos).
+ * idioma: "it" o "en" (opcional; por defecto italiano). Decide el idioma del email al cliente.
  */
 public record ReservaRequest(
         @NotBlank String apartamento,
@@ -30,5 +31,19 @@ public record ReservaRequest(
         @Min(1) @Max(9) int huespedes,
         @Size(max = 100) String pais,
         @Size(max = 2000) String mensaje,
-        @AssertTrue(message = "debe aceptar la política de privacidad") boolean privacidad) {
+        @AssertTrue(message = "debe aceptar la política de privacidad") boolean privacidad,
+        @Size(max = 5) String idioma) {
+
+    /** Constructor sin idioma (italiano). Un record puede tener constructores extra que llamen al principal. */
+    public ReservaRequest(String apartamento, LocalDate checkIn, LocalDate checkOut, String nombre,
+                          String apellido, String email, String telefono, int huespedes, String pais,
+                          String mensaje, boolean privacidad) {
+        this(apartamento, checkIn, checkOut, nombre, apellido, email, telefono, huespedes, pais,
+                mensaje, privacidad, null);
+    }
+
+    /** "en" si el cliente usaba la web en inglés; "it" en cualquier otro caso. */
+    public String idiomaNormalizado() {
+        return "en".equalsIgnoreCase(idioma == null ? "" : idioma.trim()) ? "en" : "it";
+    }
 }

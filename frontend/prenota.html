@@ -791,7 +791,8 @@ document.getElementById('booking-form').addEventListener('submit', async functio
     huespedes: parseInt(f['ospiti'].value, 10) || 0, // "3 ospiti" → 3
     pais: f['nazione'].value,
     mensaje: f['messaggio'].value,
-    privacidad: f['privacy'].checked
+    privacidad: f['privacy'].checked,
+    idioma: document.documentElement.lang === 'en' ? 'en' : 'it' // idioma del email al cliente
   };
 
   try {
