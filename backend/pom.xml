@@ -46,6 +46,13 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
+		<!-- Genera la descripción de nuestras propiedades (fiore.*) para que el editor
+		     las reconozca y autocomplete. Solo actúa al compilar; no va dentro de la aplicación. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-configuration-processor</artifactId>
+			<optional>true</optional>
+		</dependency>
 		<!-- Envío de emails (SMTP) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
